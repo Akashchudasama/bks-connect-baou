@@ -259,7 +259,7 @@
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-12 h-12 rounded-2xl bg-maroon-100 text-maroon-800 flex items-center justify-center text-2xl shadow-inner">📚</span>
-              <span id="hero-resource-count" class="px-3 py-1 rounded-full text-xs font-bold bg-maroon-100 text-maroon-900">10+ Resources</span>
+              <span id="hero-resource-count" class="px-3 py-1 rounded-full text-xs font-bold bg-maroon-100 text-maroon-900">0 Resources</span>
             </div>
             <div class="text-xs font-bold uppercase tracking-wider text-maroon-700 mb-1">Pillar 02 • Academic Repository</div>
             <h3 class="font-display text-xl font-bold text-maroon-900 mb-2">Curriculum Department</h3>
@@ -552,99 +552,8 @@
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
-    // --- Default Pre-Populated Curriculum Dataset ---
-    const DEFAULT_CURRICULUM = [
-      {
-        id: 'res-1',
-        type: 'text',
-        unit: 'BKS-101 • Foundations of IKS',
-        title: 'Chaturdasha Vidyasthana: The 14 Pillars of Bharatiya Knowledge',
-        desc: 'Comprehensive Self-Learning Material (SLM) introducing the four Vedas, six Vedangas, Purana, Nyaya, Mimamsa, and Dharmashastra.',
-        url: '',
-        body: `UNIT 1: FOUNDATIONS OF BHARATIYA KNOWLEDGE SYSTEM (BAOU)\n\n1. Introduction to Vidyasthana:\nIn classical Indian pedagogy, knowledge is systematically classified into 14 Vidyasthanas (abodes of knowledge) and 64 Kalas (applied arts and sciences).\n\n2. Core Components:\n• Four Vedas: Rigveda, Yajurveda, Samaveda, Atharvaveda.\n• Six Vedangas: Shiksha (Phonetics), Kalpa (Ritual & Geometry), Vyakarana (Grammar), Nirukta (Etymology), Chandas (Prosody), Jyotisha (Astronomy & Timekeeping).\n• Four Upangas: Purana, Nyaya (Logic & Epistemology), Mimamsa (Hermeneutics), Dharmashastra (Ethics & Jurisprudence).\n\n3. Learning Outcomes for BAOU Learners:\nStudents gain an interdisciplinary lens connecting classical epistemology with contemporary sustainability, ethics, and cognitive science.`
-      },
-      {
-        id: 'res-2',
-        type: 'video',
-        unit: 'BKS-102 • Video Lecture Series',
-        title: 'Introduction to Indian Knowledge Systems (UGC-IKS Lecture)',
-        desc: 'Curated YouTube academic lecture exploring India’s scientific heritage, metallurgy, architecture, and mathematical traditions.',
-        url: 'https://www.youtube.com/watch?v=9x5_wN_3T9Q',
-        body: 'Key Topics Covered:\n- Historical continuity of Indian scientific thought\n- Contributions of Aryabhata, Bhaskaracharya, and Sushruta\n- Integrating IKS into Higher Education under NEP 2020.'
-      },
-      {
-        id: 'res-3',
-        type: 'image',
-        unit: 'BKS-103 • Visual Infographic Archive',
-        title: 'Mandala Geometry & Sulbasutra Spatial Architecture',
-        desc: 'High-resolution departmental diagram illustrating geometric constructions from Baudhayana Sulbasutra and Vastu Mandala proportions.',
-        url: createHeritageSvgDataUri('Sulbasutra & Mandala Geometry', 'BAOU BKS Visual Archive • Ancient Indian Mathematics', '#b45309'),
-        body: 'Archival Plate 01: Baudhayana Sulbasutra (c. 800 BCE) describes geometric methods for constructing altars of equivalent area using cord-and-peg geometry, predating the formal Pythagorean theorem.'
-      },
-      {
-        id: 'res-4',
-        type: 'audio',
-        unit: 'BKS-104 • Audio Recitation & Phonetics',
-        title: 'Paninian Shiksha & Vedic Swara Acoustic Resonance (Audio)',
-        desc: 'Interactive audio module demonstrating Udātta, Anudātta, and Svarita pitch accents and acoustic meditation harmonics.',
-        url: 'synth://vedic-resonance',
-        body: 'Audio Study Notes:\nPanini’s Ashtadhyayi and Shiksha texts map the exact articulatory phonetics of Sanskrit phonemes based on place of articulation (Sthana) and vocal effort (Prayatna). Click Play to experience synthesized Tanpura & Swara harmonic intervals.'
-      },
-      {
-        id: 'res-5',
-        type: 'preview',
-        unit: 'BKS-105 • Syllabus & Exam Preview',
-        title: 'BAOU BKS Certificate & UG Elective — Official Syllabus & Model Paper Preview',
-        desc: 'Instant preview of the 4-Credit BKS Semester Syllabus, assessment blueprint, and previous model question paper structure.',
-        url: '',
-        body: `DR. BABASAHEB AMBEDKAR OPEN UNIVERSITY (BAOU)\nBHARATIYA KNOWLEDGE SYSTEM (BKS) — SYLLABUS & MODEL PAPER PREVIEW\n\nCourse Code: BKS-CC-101 | Credits: 04 | Max Marks: 100 (30 CIA + 70 TEE)\n\nBLOCK 1: Bharatiya Darshana & Epistemology (Pramana Shastra)\nBLOCK 2: Mathematics, Astronomy & Metallurgy in Ancient India\nBLOCK 3: Ayurveda, Holistic Health & Environmental Ethics (Prakriti)\nBLOCK 4: Arthashastra, Governance & Management Wisdom\n\n--- SAMPLE PREVIOUS EXAMINATION QUESTIONS ---\nQ1. Explain the six Pramanas (means of valid knowledge) in Indian philosophy. (14 Marks)\nQ2. Discuss the contributions of Aryabhata and Madhava of Sangamagrama to mathematics. (14 Marks)\nQ3. Write a short note on water harvesting systems in ancient Gujarat (Rani ki Vav & Stepwells). (07 Marks)`
-      },
-      {
-        id: 'res-6',
-        type: 'text',
-        unit: 'BKS-106 • Ayurveda & Wellness',
-        title: 'Dinacharya & Ritucharya: Preventive Healthcare in Charaka Samhita',
-        desc: 'Structured study notes on circadian alignment, seasonal regimens, and holistic well-being in classical Ayurvedic literature.',
-        url: '',
-        body: `UNIT 6: HOLISTIC HEALTH & AYURVEDIC WISDOM\n\n1. Definition of Health (Sushruta Samhita):\n"Samadosha samagnischa samadhatu malakriyah | Prasannatmendriyamanah swastha ityabhidhiyate ||"\nTrue health requires equilibrium of bio-energies (Doshas), metabolic fire (Agni), tissues (Dhatus), and bliss of mind and senses.\n\n2. Dinacharya (Daily Regimen):\nWaking during Brahma Muhurta, Abhyanga (therapeutic self-massage), Pranayama, and mindful nutrition.`
-      },
-      {
-        id: 'res-7',
-        type: 'video',
-        unit: 'BKS-107 • Video Documentary',
-        title: 'Ancient Indian Metallurgy & Wootz Steel Heritage',
-        desc: 'Educational YouTube video detailing India’s pioneering zinc distillation at Zawar and rust-free Iron Pillar engineering.',
-        url: 'https://www.youtube.com/watch?v=064k2M-3g6E',
-        body: 'Documentary Highlights:\n- Downward distillation of zinc in Rajasthan (12th Century CE)\n- Forge-welding mastery of the Delhi Iron Pillar.'
-      },
-      {
-        id: 'res-8',
-        type: 'audio',
-        unit: 'BKS-108 • Audio Lecture',
-        title: 'Raga & Nada Yoga: Indian Musicology (Gandharva Veda) Audio',
-        desc: 'Listen to an interactive harmonic audio demonstration of Shruti microtones and classical Indian acoustic therapy.',
-        url: 'synth://nada-yoga',
-        body: 'Gandharva Veda explores the relationship between musical intervals (Shrutis), human emotions (Navarasa), and diurnal cycles.'
-      },
-      {
-        id: 'res-9',
-        type: 'preview',
-        unit: 'BKS-109 • Previous Paper Preview',
-        title: 'Previous Term-End Question Bank & SLM Chapter 1 Preview',
-        desc: 'Preview archive of previous BAOU internal assignment prompts and Unit-1 Self-Learning Material booklet layout.',
-        url: '',
-        body: `BAOU BKS DEPARTMENT — PREVIOUS ASSIGNMENT & QUESTION ARCHIVE PREVIEW\n\nSection A: Long Answer Questions (Attempt any 2)\n1. Evaluate the relevance of Kautilya’s Arthashastra in modern public administration.\n2. Trace the evolution of traditional stepwell architecture in Western India.\n\nSection B: Practical Field Activity\nDocument one traditional eco-friendly craft, agricultural method, or medicinal plant knowledge system from your district in Gujarat.`
-      },
-      {
-        id: 'res-10',
-        type: 'image',
-        unit: 'BKS-110 • Archival Art',
-        title: 'Navagraha & Siddhantic Astronomical Observatory Chart',
-        desc: 'Visual teaching aid showing classical Indian planetary epicycles and ecliptic divisions (Rashis and Nakshatras).',
-        url: createHeritageSvgDataUri('Siddhantic Astronomy & Nakshatras', '27 Nakshatras & Ecliptic Timekeeping • BAOU BKS', '#7f1d1d'),
-        body: 'Visual Chart: Classical Indian astronomy divides the 360-degree ecliptic into 12 Rashis (30° each) and 27 Nakshatras (13°20′ each).'
-      }
-    ];
+    // --- Clean Initial Curriculum Array (No Dummy Items) ---
+    const DEFAULT_CURRICULUM = [];
 
     const DEFAULT_PROPOSALS = [
       {
@@ -752,15 +661,18 @@
 
     function loadStateFromStorage() {
       try {
-        const savedCurr = localStorage.getItem('baou_bks_curriculum_v1');
-        curriculumItems = savedCurr ? JSON.parse(savedCurr) : [...DEFAULT_CURRICULUM];
+        // Clear any legacy dummy data cache
+        localStorage.removeItem('baou_bks_curriculum_v1');
+
+        const savedCurr = localStorage.getItem('baou_bks_curriculum_v2');
+        curriculumItems = savedCurr ? JSON.parse(savedCurr).filter(i => !String(i.id).startsWith('res-')) : [];
 
         const savedProps = localStorage.getItem('baou_bks_proposals_v5');
         proposalItems = savedProps ? JSON.parse(savedProps) : [...DEFAULT_PROPOSALS];
 
         isAdminLoggedIn = sessionStorage.getItem('baou_bks_admin_auth') === 'true';
       } catch (e) {
-        curriculumItems = [...DEFAULT_CURRICULUM];
+        curriculumItems = [];
         proposalItems = [...DEFAULT_PROPOSALS];
       }
     }
@@ -768,6 +680,7 @@
     async function syncAllFromSupabase() {
       if (!isSupabaseConnected || !supabaseClient) return;
       try {
+        // Check active Supabase Auth session
         const { data: sessionData } = await supabaseClient.auth.getSession();
         if (sessionData && sessionData.session) {
           isAdminLoggedIn = true;
@@ -775,16 +688,18 @@
           updateAdminUIState();
         }
 
+        // Fetch Curriculum Items directly from Supabase
         const { data: currData, error: currErr } = await supabaseClient
           .from('curriculum_items')
           .select('*')
           .order('created_at', { ascending: false });
 
-        if (!currErr && Array.isArray(currData) && currData.length > 0) {
+        if (!currErr && Array.isArray(currData)) {
           curriculumItems = currData;
           saveCurriculumToStorage();
         }
 
+        // Fetch Proposals
         const { data: propData, error: propErr } = await supabaseClient
           .from('proposals')
           .select('*')
@@ -796,6 +711,9 @@
         }
 
         updateHeroCounts();
+        if (document.getElementById('modal-curriculum-list')) {
+          renderModalCurriculumItems(currentFilter);
+        }
       } catch (err) {
         console.warn('Supabase sync fallback to local cache:', err);
       }
@@ -803,7 +721,7 @@
 
     function saveCurriculumToStorage() {
       try {
-        localStorage.setItem('baou_bks_curriculum_v1', JSON.stringify(curriculumItems));
+        localStorage.setItem('baou_bks_curriculum_v2', JSON.stringify(curriculumItems));
       } catch (e) {
         console.warn('Storage limit reached:', e);
       }
@@ -836,8 +754,12 @@
       updateHeroCounts();
     }
 
+    function isValidUuid(id) {
+      return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id));
+    }
+
     async function deleteResource(id) {
-      if (isSupabaseConnected && supabaseClient) {
+      if (isSupabaseConnected && supabaseClient && isValidUuid(id)) {
         const { error } = await supabaseClient.from('curriculum_items').delete().eq('id', id);
         if (error) {
           showToast('Delete error: ' + error.message, 'error');
@@ -1135,7 +1057,17 @@
       });
 
       if (items.length === 0) {
-        listEl.innerHTML = `<div class="col-span-full p-8 text-center rounded-2xl bg-saffron-50/60 border border-dashed border-saffron-300 text-xs font-semibold text-slate-600">No curriculum items match this filter.</div>`;
+        listEl.innerHTML = `
+          <div class="col-span-full p-8 text-center rounded-2xl bg-saffron-50/70 border border-dashed border-saffron-300 space-y-2">
+            <div class="text-2xl">📚</div>
+            <div class="text-xs sm:text-sm font-bold text-maroon-900">No curriculum modules published yet</div>
+            <p class="text-xs text-slate-600 max-w-md mx-auto">
+              ${isAdminLoggedIn
+                ? 'Click "➕ Add Video / Text / Audio / Photo" above to publish your first BKS curriculum module.'
+                : 'Authorized BKS coordinators can log in as Admin to publish videos, photos, audio lectures, study notes, and syllabus previews.'}
+            </p>
+          </div>
+        `;
         return;
       }
 
@@ -1439,7 +1371,7 @@
       };
 
       if (isSupabaseConnected && supabaseClient) {
-        if (editId && !editId.startsWith('prop-')) {
+        if (editId && isValidUuid(editId)) {
           const { error } = await supabaseClient.from('proposals').update(payload).eq('id', editId);
           if (error) {
             showToast('Update error: ' + error.message, 'error');
@@ -1476,7 +1408,7 @@
 
     async function deleteProposal(id) {
       if (!isAdminLoggedIn) return;
-      if (isSupabaseConnected && supabaseClient && !String(id).startsWith('prop-')) {
+      if (isSupabaseConnected && supabaseClient && isValidUuid(id)) {
         const { error } = await supabaseClient.from('proposals').delete().eq('id', id);
         if (error) {
           showToast('Delete error: ' + error.message, 'error');
@@ -1571,7 +1503,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block font-bold text-slate-700 uppercase mb-1">Course / Unit Code *</label>
-                <input type="text" id="f-unit" required placeholder="e.g., BKS-111 • Video Lecture" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+                <input type="text" id="f-unit" required placeholder="e.g., BKS-101 • Video Lecture" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
               </div>
               <div>
                 <label class="block font-bold text-slate-700 uppercase mb-1">YouTube Video URL *</label>
@@ -1606,7 +1538,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block font-bold text-slate-700 uppercase mb-1">Course / Unit Code *</label>
-                <input type="text" id="f-unit" required placeholder="e.g., BKS-112 • Visual Archive" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+                <input type="text" id="f-unit" required placeholder="e.g., BKS-102 • Visual Archive" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
               </div>
               <div>
                 <label class="block font-bold text-slate-700 uppercase mb-1">Photo Title *</label>
@@ -1647,7 +1579,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block font-bold text-slate-700 uppercase mb-1">Course / Unit Code *</label>
-                <input type="text" id="f-unit" required placeholder="e.g., BKS-113 • Audio Module" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+                <input type="text" id="f-unit" required placeholder="e.g., BKS-103 • Audio Module" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
               </div>
               <div>
                 <label class="block font-bold text-slate-700 uppercase mb-1">Audio Lecture Title *</label>
@@ -1688,7 +1620,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block font-bold text-slate-700 uppercase mb-1">Course / Unit Code *</label>
-                <input type="text" id="f-unit" required placeholder="e.g., BKS-114 • Unit 4 Notes" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+                <input type="text" id="f-unit" required placeholder="e.g., BKS-104 • Unit 4 Notes" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
               </div>
               <div>
                 <label class="block font-bold text-slate-700 uppercase mb-1">Chapter / Note Title *</label>
@@ -1719,7 +1651,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block font-bold text-slate-700 uppercase mb-1">Course / Exam Code *</label>
-                <input type="text" id="f-unit" required placeholder="e.g., BKS-115 • Model Paper" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+                <input type="text" id="f-unit" required placeholder="e.g., BKS-105 • Model Paper" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
               </div>
               <div>
                 <label class="block font-bold text-slate-700 uppercase mb-1">Preview Document Title *</label>
@@ -1828,6 +1760,7 @@
         let urlVal = urlEl ? urlEl.value.trim() : '';
         const bodyVal = bodyEl ? bodyEl.value.trim() : '';
 
+        // Upload file to Supabase Storage if connected and a file was selected
         if (isSupabaseConnected && pendingUploadFile) {
           try {
             const uploadedUrl = await uploadFileToSupabaseStorage(pendingUploadFile, type);
@@ -1865,7 +1798,7 @@
           }
           if (data && data[0]) newItem.id = data[0].id;
         } else {
-          newItem.id = 'res-' + Date.now();
+          newItem.id = 'local-' + Date.now();
         }
 
         curriculumItems.unshift(newItem);
