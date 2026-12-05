@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BKS Connect | Bharatiya Knowledge System Department — BAOU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Official Supabase JS Client v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            saffron: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            },
+            maroon: {
+              700: '#991b1b',
+              800: '#7f1d1d',
+              900: '#5c1212',
+              950: '#3b0707',
+            },
+            parchment: '#fdfaf3',
+          },
+          animation: {
+            'spin-slow': 'spin 60s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-soft': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fdfaf3;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    .heritage-pattern {
+      background-image: radial-gradient(#d97706 0.75px, transparent 0.75px), radial-gradient(#7f1d1d 0.75px, #fdfaf3 0.75px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(217, 119, 6, 0.2);
+    }
+    .pillar-active {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(127, 29, 29, 0.35);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #fef3c7; }
+    ::-webkit-scrollbar-thumb { background: #b45309; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7f1d1d; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-saffron-200 selection:text-maroon-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Institutional Ribbon -->
+  <div class="bg-gradient-to-r from-maroon-950 via-maroon-800 to-maroon-950 text-saffron-100 text-xs py-2 px-4 border-b border-saffron-500/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span id="db-status-dot" class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span class="font-medium tracking-wide">Dr. Babasaheb Ambedkar Open University (BAOU) • Ahmedabad, Gujarat</span>
+      </div>
+      <div class="flex items-center gap-3 sm:gap-4">
+        <span class="hidden md:inline text-saffron-200/90">NEP 2020 & UGC-IKS Aligned Academic Portal</span>
+        <!-- Quick Social Media Links -->
+        <div class="flex items-center gap-2 border-l border-saffron-500/30 pl-3">
+          <a id="top-social-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" title="Instagram" class="hover:text-saffron-400 transition-colors" aria-label="Instagram">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a id="top-social-facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" title="Facebook" class="hover:text-saffron-400 transition-colors" aria-label="Facebook">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+          </a>
+          <a id="top-social-linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="hover:text-saffron-400 transition-colors" aria-label="LinkedIn">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a id="top-social-gmail" href="mailto:bksconnect@baou.edu.in" title="Gmail (bksconnect@baou.edu.in)" class="hover:text-saffron-400 transition-colors" aria-label="Gmail">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+          </a>
+        </div>
+        <span id="admin-status-badge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-semibold">
+          ● Admin Mode Active
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-saffron-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3.5 group">
+          <div class="bg-white px-3 py-1 rounded-2xl border border-saffron-200/80 shadow-sm group-hover:scale-105 transition-transform flex items-center">
+            <!-- Official BAOU "Education for All" (स्वाध्यायः परमं तपः) Vector Logo -->
+            <svg class="h-12 sm:h-13 w-auto" viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="BAOU Education for All Logo">
+              <defs>
+                <path id="baou-motto-arc" d="M 16,56 A 54,54 0 0,0 112,114" />
+              </defs>
+              <path d="M 66,27 A 42,42 0 1,0 105,88" stroke="#1d3c6e" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M 75,6 C 63,25 69,43 81,55 C 91,65 92,76 80,84 C 98,78 103,60 89,43 C 77,29 72,18 75,6 Z" fill="#1d3c6e"/>
+              <path d="M 71,32 C 66,43 71,54 78,61 C 84,67 84,74 78,79 C 89,75 91,64 83,53 C 76,44 72,38 71,32 Z" fill="#1d3c6e"/>
+              <path d="M 71,78 C 88,79 104,83 118,90 L 114,95 C 101,88 86,84 71,83 Z" fill="#1d3c6e"/>
+              <path d="M 72,85 C 87,87 101,91 112,99 L 108,104 C 98,97 85,92 72,90 Z" fill="#1d3c6e"/>
+              <path d="M 75,92 C 87,94 98,99 105,106 L 101,110 C 94,103 84,98 75,96 Z" fill="#1d3c6e"/>
+              <text fill="#1d3c6e" font-size="12.5" font-weight="700" font-family="Noto Sans Devanagari, Mangal, serif" letter-spacing="0.4">
+                <textPath href="#baou-motto-arc" startOffset="4%">स्वाध्यायः परमं तपः</textPath>
+              </text>
+              <text x="134" y="57" fill="#1d3c6e" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="44" letter-spacing="1.5">BAOU</text>
+              <line x1="136" y1="67" x2="286" y2="67" stroke="#f59e0b" stroke-width="4.2" stroke-linecap="round"/>
+              <text x="136" y="93" fill="#e11d48" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="24.5" letter-spacing="0.2">Education</text>
+              <text x="136" y="119" fill="#e11d48" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="24.5" letter-spacing="0.2">for All</text>
+            </svg>
+          </div>
+          <div class="hidden sm:block border-l border-saffron-200 pl-3.5">
+            <div class="flex items-center gap-2">
+              <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-maroon-900">
+                BKS <span class="text-saffron-600">Connect</span>
+              </h1>
+            </div>
+            <p class="text-xs text-slate-600 font-medium line-clamp-1">Bharatiya Knowledge System Department</p>
+          </div>
+        </a>
+
+        <!-- Desktop 3-Pillar Navigation -->
+        <nav class="hidden lg:flex items-center gap-1.5 bg-saffron-50/90 p-1.5 rounded-2xl border border-saffron-200/80">
+          <button onclick="navigateToSection('intro-pillar')" id="nav-intro-pillar" class="nav-pill px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-maroon-800 transition-all flex items-center gap-2">
+            <span>🏛️</span> 1. Intro Website
+          </button>
+          <button onclick="navigateToSection('curriculum-pillar')" id="nav-curriculum-pillar" class="nav-pill pillar-active px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2">
+            <span>📚</span> 2. Curriculum Hub
+          </button>
+          <button onclick="navigateToSection('proposals-pillar')" id="nav-proposals-pillar" class="nav-pill px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-maroon-800 transition-all flex items-center gap-2">
+            <span>🚀</span> 3. Proposals
+          </button>
+        </nav>
+
+        <!-- Admin Controls -->
+        <div class="flex items-center gap-2.5">
+          <button id="admin-login-btn" onclick="openAdminModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-maroon-800 to-maroon-700 hover:from-maroon-900 hover:to-maroon-800 text-white text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-saffron-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Admin Login</span>
+          </button>
+
+          <div id="admin-logged-controls" class="hidden flex items-center gap-2">
+            <button onclick="scrollToAdminStudio()" class="px-3.5 py-2 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-maroon-950 text-xs sm:text-sm font-bold shadow transition-all flex items-center gap-1.5">
+              <span>⚡</span> Admin Studio
+            </button>
+            <button onclick="handleAdminLogout()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-200 text-xs sm:text-sm font-semibold transition-all">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile 3-Pillar Quick Switcher -->
+      <div class="flex lg:hidden items-center justify-between gap-1.5 pb-3 overflow-x-auto">
+        <button onclick="navigateToSection('intro-pillar')" class="flex-1 min-w-[115px] py-2 px-2.5 rounded-xl bg-saffron-50 border border-saffron-200 text-xs font-bold text-maroon-900 text-center whitespace-nowrap">
+          🏛️ Intro Portal
+        </button>
+        <button onclick="navigateToSection('curriculum-pillar')" class="flex-1 min-w-[125px] py-2 px-2.5 rounded-xl bg-maroon-800 text-white text-xs font-bold text-center whitespace-nowrap">
+          📚 Curriculum Hub
+        </button>
+        <button onclick="navigateToSection('proposals-pillar')" class="flex-1 min-w-[115px] py-2 px-2.5 rounded-xl bg-saffron-50 border border-saffron-200 text-xs font-bold text-maroon-900 text-center whitespace-nowrap">
+          🚀 Proposals
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Rotating Mandala Watermark & 3-Pillar Interactive Launcher -->
+  <section id="top" class="relative overflow-hidden heritage-pattern pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-saffron-200">
+    <div class="pointer-events-none absolute -top-28 -right-28 w-[420px] h-[420px] opacity-[0.07] animate-spin-slow">
+      <svg viewBox="0 0 200 200" fill="none" stroke="#7f1d1d" stroke-width="1.5">
+        <circle cx="100" cy="100" r="95"/>
+        <circle cx="100" cy="100" r="75" stroke-dasharray="6 4"/>
+        <circle cx="100" cy="100" r="55"/>
+        <circle cx="100" cy="100" r="35"/>
+        <polygon points="100,5 120,75 195,100 120,125 100,195 80,125 5,100 80,75"/>
+        <polygon points="32,32 100,65 168,32 135,100 168,168 100,135 32,168 65,100"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-4xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-saffron-300 shadow-sm mb-5">
+          <span class="text-saffron-600 font-bold text-sm">ॐ</span>
+          <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-maroon-800">
+            Bharatiya Knowledge System (BKS) Department • BAOU
+          </span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-maroon-950 leading-tight mb-5">
+          Preserving Ancient Wisdom, <span class="text-transparent bg-clip-text bg-gradient-to-r from-saffron-600 via-amber-600 to-maroon-800">Empowering Future Minds</span>
+        </h2>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-3xl mx-auto">
+          Welcome to <strong>BKS Connect</strong> — the unified digital ecosystem of the Bharatiya Knowledge System Department at Dr. Babasaheb Ambedkar Open University. Explore our introductory gateway, dive into rich multimedia curriculum resources, and access academic proposals & toolkits.
+        </p>
+      </div>
+
+      <!-- 3 Core Pillars Interactive Overview Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Card 1: Intro Website -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border-t-4 border-t-saffron-500">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-saffron-100 text-saffron-700 flex items-center justify-center text-2xl shadow-inner">🏛️</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Portal ↗</span>
+            </div>
+            <div class="text-xs font-bold uppercase tracking-wider text-saffron-700 mb-1">Pillar 01 • External Gateway</div>
+            <h3 class="font-display text-xl font-bold text-maroon-900 mb-2">BKS Introductory Website</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Access our official introductory web experience showcasing BAOU's IKS foundational vision, core domains, and institutional heritage.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a href="https://indian-knowledge-systems-baou.vercel.app/" target="_blank" rel="noopener noreferrer"
+               class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-saffron-600 to-amber-500 hover:from-saffron-700 hover:to-amber-600 text-white font-bold text-sm text-center shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+              <span>Open Intro Website</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+            <button onclick="openPillarDetails('intro')" class="py-3 px-3.5 rounded-xl bg-saffron-50 hover:bg-saffron-100 text-maroon-900 font-semibold text-sm border border-saffron-200 transition-all">
+              Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Curriculum Department -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border-t-4 border-t-maroon-800 ring-2 ring-maroon-800/10">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-maroon-100 text-maroon-800 flex items-center justify-center text-2xl shadow-inner">📚</span>
+              <span id="hero-resource-count" class="px-3 py-1 rounded-full text-xs font-bold bg-maroon-100 text-maroon-900">10+ Resources</span>
+            </div>
+            <div class="text-xs font-bold uppercase tracking-wider text-maroon-700 mb-1">Pillar 02 • Academic Repository</div>
+            <h3 class="font-display text-xl font-bold text-maroon-900 mb-2">Curriculum Department</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Explore structured syllabus notes, archival images, YouTube video lectures, audio recitations, and exam/module previews managed by BKS faculty.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button onclick="openCurriculumModal()"
+                    class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-maroon-800 to-maroon-700 hover:from-maroon-900 hover:to-maroon-800 text-white font-bold text-sm text-center shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+              <span>Explore Curriculum Hub</span>
+              <span>↗</span>
+            </button>
+            <button onclick="openPillarDetails('curriculum')" class="py-3 px-3.5 rounded-xl bg-saffron-50 hover:bg-saffron-100 text-maroon-900 font-semibold text-sm border border-saffron-200 transition-all">
+              Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Proposals -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between border-t-4 border-t-amber-600">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl shadow-inner">🚀</span>
+              <span id="hero-proposal-count" class="px-3 py-1 rounded-full text-xs font-bold bg-saffron-100 text-maroon-900">10 Proposals</span>
+            </div>
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">Pillar 03 • Departmental Initiatives</div>
+            <h3 class="font-display text-xl font-bold text-maroon-900 mb-2">Department Proposals</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Explore research grants, national seminars, manuscript digitization projects, teachers & students toolkits, MOOCs, and NEP 2020 policy initiatives.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button onclick="openProposalsModal()"
+                    class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-saffron-600 hover:from-amber-700 hover:to-saffron-700 text-white font-bold text-sm text-center shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+              <span>Explore Proposals</span>
+              <span>↗</span>
+            </button>
+            <button onclick="openPillarDetails('proposals')" class="py-3 px-3.5 rounded-xl bg-saffron-50 hover:bg-saffron-100 text-maroon-900 font-semibold text-sm border border-saffron-200 transition-all">
+              Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Institutional Footer -->
+  <footer class="bg-maroon-950 text-saffron-100/80 border-t border-saffron-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="text-2xl">ॐ</span>
+            <span class="font-display text-xl font-extrabold text-white">BKS <span class="text-saffron-400">Connect</span></span>
+          </div>
+          <p class="text-xs text-saffron-100/75 leading-relaxed mb-4">
+            Official Departmental Portal of the Bharatiya Knowledge System (BKS) Department, Dr. Babasaheb Ambedkar Open University (BAOU), Jyotirmay Parisar, Sarkhej-Gandhinagar Highway, Chharodi, Ahmedabad, Gujarat.
+          </p>
+          <!-- Social Media Links Bar (All in one single line) -->
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-saffron-300 mb-2.5">Connect With BKS Department</div>
+            <div class="flex items-center gap-1.5 flex-nowrap">
+              <a id="footer-social-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white/10 hover:bg-gradient-to-r hover:from-pink-600 hover:to-amber-500 text-white text-[11px] font-semibold border border-white/15 transition-all whitespace-nowrap">
+                <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span>Instagram</span>
+              </a>
+              <a id="footer-social-facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white/10 hover:bg-blue-600 text-white text-[11px] font-semibold border border-white/15 transition-all whitespace-nowrap">
+                <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                <span>Facebook</span>
+              </a>
+              <a id="footer-social-linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white/10 hover:bg-sky-700 text-white text-[11px] font-semibold border border-white/15 transition-all whitespace-nowrap">
+                <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a id="footer-social-gmail" href="mailto:bksconnect@baou.edu.in"
+                 class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white/10 hover:bg-red-600 text-white text-[11px] font-semibold border border-white/15 transition-all whitespace-nowrap">
+                <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+                <span>Gmail</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-display text-sm font-bold text-white uppercase tracking-wider mb-3">Three Core Pillars</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="https://indian-knowledge-systems-baou.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-saffron-400 transition-colors">1. BKS Introductory Website ↗</a></li>
+            <li><button onclick="navigateToSection('curriculum-pillar')" class="hover:text-saffron-400 transition-colors">2. Curriculum Department & Multimedia Hub</button></li>
+            <li><button onclick="navigateToSection('proposals-pillar')" class="hover:text-saffron-400 transition-colors">3. Department Proposals & Initiatives</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-sm font-bold text-white uppercase tracking-wider mb-3">Department Administration</h4>
+          <p class="text-xs text-saffron-100/75 mb-3">Authorized BKS coordinators can sign in to manage curriculum notes, images, videos, audios, previews, and proposals.</p>
+          <button onclick="openAdminModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-saffron-300 text-xs font-bold border border-saffron-400/30 transition-all">
+            🔐 Coordinator Admin Portal
+          </button>
+        </div>
+      </div>
+      <div class="pt-6 flex items-center justify-center sm:justify-start text-xs text-saffron-200/60">
+        <div>© 2026 Bharatiya Knowledge System Department, Dr. Babasaheb Ambedkar Open University (BAOU).</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent Bottom Audio Player Bar -->
+  <div id="global-audio-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-2xl bg-maroon-950/95 backdrop-blur-md text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-saffron-400/40 flex items-center gap-4">
+    <button id="audio-bar-toggle" onclick="toggleCurrentAudio()" class="w-10 h-10 rounded-full bg-saffron-500 hover:bg-saffron-400 text-maroon-950 font-extrabold flex items-center justify-center flex-shrink-0 shadow">▶</button>
+    <div class="min-w-0 flex-1">
+      <div id="audio-bar-sub" class="text-[10px] font-bold uppercase tracking-wider text-saffron-300 truncate">Audio Module</div>
+      <div id="audio-bar-title" class="text-xs sm:text-sm font-bold truncate">Title</div>
+      <div class="flex items-center gap-2 mt-1">
+        <span id="audio-time-current" class="text-[10px] font-mono text-saffron-200">0:00</span>
+        <input id="audio-progress" type="range" min="0" max="100" value="0" oninput="seekAudio(this.value)" class="flex-1 h-1.5 accent-saffron-400 cursor-pointer" />
+        <span id="audio-time-total" class="text-[10px] font-mono text-saffron-200">1:30</span>
+      </div>
+    </div>
+    <button onclick="stopGlobalAudio()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs">✕</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ADMIN LOGIN MODAL                                            -->
+  <!-- ===================================================================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-saffron-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-maroon-900 to-maroon-800 px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-bold">BKS Admin Authentication</h3>
+          <p class="text-xs text-saffron-200">BAOU Bharatiya Knowledge System Department</p>
+        </div>
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">✕</button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+        <div id="admin-login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+          Invalid email or password. Please verify your BKS admin credentials.
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Admin Email ID</label>
+          <input type="email" id="login-email" required placeholder="bksconnect@baou.edu.in"
+                 class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-maroon-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password</label>
+          <div class="relative">
+            <input type="password" id="login-password" required placeholder="••••••••••"
+                   class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-maroon-700" />
+            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-3 text-xs font-bold text-slate-500 hover:text-maroon-800">
+              Show
+            </button>
+          </div>
+        </div>
+        <button type="submit" id="admin-login-submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-maroon-800 to-maroon-700 hover:from-maroon-900 hover:to-maroon-800 text-white font-bold text-sm shadow-lg transition-all">
+          Sign In to Admin Portal
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: MULTIMEDIA READER / VIDEO / IMAGE / DOCUMENT PREVIEW MODAL   -->
+  <!-- ===================================================================== -->
+  <div id="viewer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-saffron-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-maroon-900 to-maroon-800 px-6 py-4 text-white flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <div id="viewer-unit" class="text-[11px] font-bold uppercase tracking-wider text-saffron-300">BKS-101</div>
+          <h3 id="viewer-title" class="font-display text-lg font-bold truncate">Resource Title</h3>
+        </div>
+        <button onclick="closeViewerModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white flex-shrink-0">✕</button>
+      </div>
+      <div id="viewer-content" class="p-6 overflow-y-auto space-y-5 text-slate-800">
+        <!-- Dynamic preview content injected here -->
+      </div>
+      <div class="px-6 py-3.5 bg-saffron-50 border-t border-saffron-200 flex items-center justify-between">
+        <span id="viewer-badge" class="text-xs font-bold text-maroon-900">BKS Digital Archive</span>
+        <button onclick="closeViewerModal()" class="px-5 py-2 rounded-xl bg-maroon-800 text-white text-xs font-bold">Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: ADD / EDIT PROPOSAL MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div id="proposal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-saffron-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-saffron-600 to-amber-500 px-6 py-4 text-maroon-950 flex items-center justify-between">
+        <div>
+          <h3 id="prop-modal-heading" class="font-display text-lg font-extrabold">Add Departmental Proposal</h3>
+          <p class="text-xs font-medium text-maroon-900">Publish or update BKS departmental initiatives</p>
+        </div>
+        <button onclick="closeProposalIdeaModal()" class="w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <form onsubmit="handleSaveProposal(event)" class="p-6 space-y-4">
+        <input type="hidden" id="prop-edit-id" value="" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Proposal Title *</label>
+          <input type="text" id="prop-title" required placeholder="e.g., National Symposium on Indian Astronomy" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Category *</label>
+            <select id="prop-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="Digital Archive">Digital Archive</option>
+              <option value="Research Grant">Research Grant</option>
+              <option value="Conference / FDP">Conference / FDP</option>
+              <option value="Academic Program">Academic Program</option>
+              <option value="Teachers Toolkit">Teachers Toolkit</option>
+              <option value="Students Toolkit">Students Toolkit</option>
+              <option value="MOOCs">MOOCs</option>
+              <option value="Policy & NEP 2020">Policy & NEP 2020</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phase / Badge *</label>
+            <select id="prop-phase" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="Phase I">Phase I</option>
+              <option value="Phase II">Phase II</option>
+              <option value="Phase III">Phase III</option>
+              <option value="Departmental Initiative">Departmental Initiative</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Status Footer Label</label>
+          <input type="text" id="prop-status" value="BAOU BKS Initiative" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Proposal Description & Objectives *</label>
+          <textarea id="prop-desc" rows="3" required placeholder="Describe the goals, scope, and academic impact of this proposal..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"></textarea>
+        </div>
+        <button type="submit" id="prop-submit-btn" class="w-full py-3 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white font-bold text-sm shadow-md">
+          Publish Proposal
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC (SUPABASE + LOCAL FALLBACK + AUDIO ENGINE + MODALS) -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. SUPABASE CONFIGURATION (Pre-configured for BAOU BKS Connect)
+    // =========================================================================
+    const SUPABASE_CONFIG = {
+      url: 'https://kcdnglgckwuvkfosauaa.supabase.co',
+      anonKey: 'sb_publishable_27_JFbx3qW80l-2tnyw0Fw_9a5I4rWn',
+      bucket: 'bks-media'
+    };
+
+    let supabaseClient = null;
+    let isSupabaseConnected = false;
+
+    function initSupabase() {
+      if (SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && window.supabase) {
+        try {
+          supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+          isSupabaseConnected = true;
+        } catch (err) {
+          console.error('Supabase initialization failed:', err);
+          isSupabaseConnected = false;
+        }
+      }
+    }
+
+    // --- SVG Heritage Artwork Generators ---
+    function createHeritageSvgDataUri(title, subtitle, accentColor = '#d97706') {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3b0707"/>
+            <stop offset="55%" stop-color="#7f1d1d"/>
+            <stop offset="100%" stop-color="${accentColor}"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="450" fill="url(#bg)"/>
+        <g stroke="#fde68a" stroke-opacity="0.22" fill="none">
+          <circle cx="400" cy="225" r="185" stroke-width="2" stroke-dasharray="8 6"/>
+          <circle cx="400" cy="225" r="140" stroke-width="1.5"/>
+          <circle cx="400" cy="225" r="95" stroke-width="1.5"/>
+          <polygon points="400,30 445,180 595,225 445,270 400,420 355,270 205,225 355,180" stroke-width="1.5"/>
+        </g>
+        <rect x="60" y="310" width="680" height="96" rx="18" fill="rgba(15,23,42,0.65)" stroke="rgba(253,230,138,0.35)"/>
+        <text x="400" y="352" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#fef3c7" text-anchor="middle">${title}</text>
+        <text x="400" y="384" font-family="sans-serif" font-size="14" fill="#fbbf24" text-anchor="middle">${subtitle}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // --- Default Pre-Populated Curriculum Dataset ---
+    const DEFAULT_CURRICULUM = [
+      {
+        id: 'res-1',
+        type: 'text',
+        unit: 'BKS-101 • Foundations of IKS',
+        title: 'Chaturdasha Vidyasthana: The 14 Pillars of Bharatiya Knowledge',
+        desc: 'Comprehensive Self-Learning Material (SLM) introducing the four Vedas, six Vedangas, Purana, Nyaya, Mimamsa, and Dharmashastra.',
+        url: '',
+        body: `UNIT 1: FOUNDATIONS OF BHARATIYA KNOWLEDGE SYSTEM (BAOU)\n\n1. Introduction to Vidyasthana:\nIn classical Indian pedagogy, knowledge is systematically classified into 14 Vidyasthanas (abodes of knowledge) and 64 Kalas (applied arts and sciences).\n\n2. Core Components:\n• Four Vedas: Rigveda, Yajurveda, Samaveda, Atharvaveda.\n• Six Vedangas: Shiksha (Phonetics), Kalpa (Ritual & Geometry), Vyakarana (Grammar), Nirukta (Etymology), Chandas (Prosody), Jyotisha (Astronomy & Timekeeping).\n• Four Upangas: Purana, Nyaya (Logic & Epistemology), Mimamsa (Hermeneutics), Dharmashastra (Ethics & Jurisprudence).\n\n3. Learning Outcomes for BAOU Learners:\nStudents gain an interdisciplinary lens connecting classical epistemology with contemporary sustainability, ethics, and cognitive science.`
+      },
+      {
+        id: 'res-2',
+        type: 'video',
+        unit: 'BKS-102 • Video Lecture Series',
+        title: 'Introduction to Indian Knowledge Systems (UGC-IKS Lecture)',
+        desc: 'Curated YouTube academic lecture exploring India’s scientific heritage, metallurgy, architecture, and mathematical traditions.',
+        url: 'https://www.youtube.com/watch?v=9x5_wN_3T9Q',
+        body: 'Key Topics Covered:\n- Historical continuity of Indian scientific thought\n- Contributions of Aryabhata, Bhaskaracharya, and Sushruta\n- Integrating IKS into Higher Education under NEP 2020.'
+      },
+      {
+        id: 'res-3',
+        type: 'image',
+        unit: 'BKS-103 • Visual Infographic Archive',
+        title: 'Mandala Geometry & Sulbasutra Spatial Architecture',
+        desc: 'High-resolution departmental diagram illustrating geometric constructions from Baudhayana Sulbasutra and Vastu Mandala proportions.',
+        url: createHeritageSvgDataUri('Sulbasutra & Mandala Geometry', 'BAOU BKS Visual Archive • Ancient Indian Mathematics', '#b45309'),
+        body: 'Archival Plate 01: Baudhayana Sulbasutra (c. 800 BCE) describes geometric methods for constructing altars of equivalent area using cord-and-peg geometry, predating the formal Pythagorean theorem.'
+      },
+      {
+        id: 'res-4',
+        type: 'audio',
+        unit: 'BKS-104 • Audio Recitation & Phonetics',
+        title: 'Paninian Shiksha & Vedic Swara Acoustic Resonance (Audio)',
+        desc: 'Interactive audio module demonstrating Udātta, Anudātta, and Svarita pitch accents and acoustic meditation harmonics.',
+        url: 'synth://vedic-resonance',
+        body: 'Audio Study Notes:\nPanini’s Ashtadhyayi and Shiksha texts map the exact articulatory phonetics of Sanskrit phonemes based on place of articulation (Sthana) and vocal effort (Prayatna). Click Play to experience synthesized Tanpura & Swara harmonic intervals.'
+      },
+      {
+        id: 'res-5',
+        type: 'preview',
+        unit: 'BKS-105 • Syllabus & Exam Preview',
+        title: 'BAOU BKS Certificate & UG Elective — Official Syllabus & Model Paper Preview',
+        desc: 'Instant preview of the 4-Credit BKS Semester Syllabus, assessment blueprint, and previous model question paper structure.',
+        url: '',
+        body: `DR. BABASAHEB AMBEDKAR OPEN UNIVERSITY (BAOU)\nBHARATIYA KNOWLEDGE SYSTEM (BKS) — SYLLABUS & MODEL PAPER PREVIEW\n\nCourse Code: BKS-CC-101 | Credits: 04 | Max Marks: 100 (30 CIA + 70 TEE)\n\nBLOCK 1: Bharatiya Darshana & Epistemology (Pramana Shastra)\nBLOCK 2: Mathematics, Astronomy & Metallurgy in Ancient India\nBLOCK 3: Ayurveda, Holistic Health & Environmental Ethics (Prakriti)\nBLOCK 4: Arthashastra, Governance & Management Wisdom\n\n--- SAMPLE PREVIOUS EXAMINATION QUESTIONS ---\nQ1. Explain the six Pramanas (means of valid knowledge) in Indian philosophy. (14 Marks)\nQ2. Discuss the contributions of Aryabhata and Madhava of Sangamagrama to mathematics. (14 Marks)\nQ3. Write a short note on water harvesting systems in ancient Gujarat (Rani ki Vav & Stepwells). (07 Marks)`
+      },
+      {
+        id: 'res-6',
+        type: 'text',
+        unit: 'BKS-106 • Ayurveda & Wellness',
+        title: 'Dinacharya & Ritucharya: Preventive Healthcare in Charaka Samhita',
+        desc: 'Structured study notes on circadian alignment, seasonal regimens, and holistic well-being in classical Ayurvedic literature.',
+        url: '',
+        body: `UNIT 6: HOLISTIC HEALTH & AYURVEDIC WISDOM\n\n1. Definition of Health (Sushruta Samhita):\n"Samadosha samagnischa samadhatu malakriyah | Prasannatmendriyamanah swastha ityabhidhiyate ||"\nTrue health requires equilibrium of bio-energies (Doshas), metabolic fire (Agni), tissues (Dhatus), and bliss of mind and senses.\n\n2. Dinacharya (Daily Regimen):\nWaking during Brahma Muhurta, Abhyanga (therapeutic self-massage), Pranayama, and mindful nutrition.`
+      },
+      {
+        id: 'res-7',
+        type: 'video',
+        unit: 'BKS-107 • Video Documentary',
+        title: 'Ancient Indian Metallurgy & Wootz Steel Heritage',
+        desc: 'Educational YouTube video detailing India’s pioneering zinc distillation at Zawar and rust-free Iron Pillar engineering.',
+        url: 'https://www.youtube.com/watch?v=064k2M-3g6E',
+        body: 'Documentary Highlights:\n- Downward distillation of zinc in Rajasthan (12th Century CE)\n- Forge-welding mastery of the Delhi Iron Pillar.'
+      },
+      {
+        id: 'res-8',
+        type: 'audio',
+        unit: 'BKS-108 • Audio Lecture',
+        title: 'Raga & Nada Yoga: Indian Musicology (Gandharva Veda) Audio',
+        desc: 'Listen to an interactive harmonic audio demonstration of Shruti microtones and classical Indian acoustic therapy.',
+        url: 'synth://nada-yoga',
+        body: 'Gandharva Veda explores the relationship between musical intervals (Shrutis), human emotions (Navarasa), and diurnal cycles.'
+      },
+      {
+        id: 'res-9',
+        type: 'preview',
+        unit: 'BKS-109 • Previous Paper Preview',
+        title: 'Previous Term-End Question Bank & SLM Chapter 1 Preview',
+        desc: 'Preview archive of previous BAOU internal assignment prompts and Unit-1 Self-Learning Material booklet layout.',
+        url: '',
+        body: `BAOU BKS DEPARTMENT — PREVIOUS ASSIGNMENT & QUESTION ARCHIVE PREVIEW\n\nSection A: Long Answer Questions (Attempt any 2)\n1. Evaluate the relevance of Kautilya’s Arthashastra in modern public administration.\n2. Trace the evolution of traditional stepwell architecture in Western India.\n\nSection B: Practical Field Activity\nDocument one traditional eco-friendly craft, agricultural method, or medicinal plant knowledge system from your district in Gujarat.`
+      },
+      {
+        id: 'res-10',
+        type: 'image',
+        unit: 'BKS-110 • Archival Art',
+        title: 'Navagraha & Siddhantic Astronomical Observatory Chart',
+        desc: 'Visual teaching aid showing classical Indian planetary epicycles and ecliptic divisions (Rashis and Nakshatras).',
+        url: createHeritageSvgDataUri('Siddhantic Astronomy & Nakshatras', '27 Nakshatras & Ecliptic Timekeeping • BAOU BKS', '#7f1d1d'),
+        body: 'Visual Chart: Classical Indian astronomy divides the 360-degree ecliptic into 12 Rashis (30° each) and 27 Nakshatras (13°20′ each).'
+      }
+    ];
+
+    const DEFAULT_PROPOSALS = [
+      {
+        id: 'prop-1',
+        title: 'Digital Manuscript & Rare Grantha Repository',
+        category: 'Digital Archive',
+        phase: 'Phase I',
+        status: 'BAOU BKS Initiative',
+        desc: 'High-resolution digitization, OCR indexing, and bilingual (Gujarati/Hindi/English) translation portal for regional manuscripts.'
+      },
+      {
+        id: 'prop-2',
+        title: 'National IKS Research Grant & Fellowship Cell',
+        category: 'Research Grant',
+        phase: 'Phase II',
+        status: 'BAOU BKS Initiative',
+        desc: 'Seed funding and mentorship framework for faculty and doctoral scholars researching Indian metallurgy, ecology, and mathematics.'
+      },
+      {
+        id: 'prop-3',
+        title: 'UGC-Approved Faculty Development Programs (FDP)',
+        category: 'Conference / FDP',
+        phase: 'Phase I',
+        status: 'BAOU BKS Initiative',
+        desc: 'Structured online & hybrid orientation workshops equipping college educators across Gujarat to teach IKS multidisciplinary courses.'
+      },
+      {
+        id: 'prop-4',
+        title: 'BKS Virtual Reality Heritage & Stepwell Labs',
+        category: 'Academic Program',
+        phase: 'Phase III',
+        status: 'BAOU BKS Initiative',
+        desc: 'Interactive 3D virtual walkthroughs of Rani ki Vav, Modhera Sun Temple, and ancient Indian astronomical instruments.'
+      },
+      {
+        id: 'prop-5',
+        title: 'Community Ethnobotany & Traditional Wisdom Survey',
+        category: 'Research Grant',
+        phase: 'Phase II',
+        status: 'BAOU BKS Initiative',
+        desc: 'Collaborative field documentation initiative involving BAOU regional centers to record indigenous agricultural and wellness practices.'
+      },
+      {
+        id: 'prop-6',
+        title: 'Custom Departmental Expansion Modules',
+        category: 'Academic Program',
+        phase: 'Departmental Initiative',
+        status: 'BAOU BKS Initiative',
+        desc: 'Dedicated architecture framework for specialized BKS departmental initiatives, MOUs, and academic collaborations.'
+      },
+      {
+        id: 'prop-7',
+        title: 'BKS Faculty & Teachers Pedagogical Toolkit',
+        category: 'Teachers Toolkit',
+        phase: 'Phase I',
+        status: 'BAOU BKS Initiative',
+        desc: 'Curated lesson plans, reference glossaries, assessment rubrics, and teaching aids for BKS educators across BAOU study centers.'
+      },
+      {
+        id: 'prop-8',
+        title: 'BKS Learners & Students Self-Study Toolkit',
+        category: 'Students Toolkit',
+        phase: 'Phase I',
+        status: 'BAOU BKS Initiative',
+        desc: 'Interactive study guides, Sanskrit-Gujarati-English terminology handbooks, and field project templates for BAOU learners.'
+      },
+      {
+        id: 'prop-9',
+        title: 'SWAYAM & BAOU Open MOOCs on Indian Knowledge Systems',
+        category: 'MOOCs',
+        phase: 'Phase II',
+        status: 'BAOU BKS Initiative',
+        desc: 'Self-paced Massive Open Online Courses (MOOCs) offering credit-transferable video modules and digital certificates.'
+      },
+      {
+        id: 'prop-10',
+        title: 'NEP 2020 Policy Implementation & Curriculum Framework',
+        category: 'Policy & NEP 2020',
+        phase: 'Phase I',
+        status: 'BAOU BKS Initiative',
+        desc: 'Institutional policy guidelines, credit integration matrices, and UGC-IKS compliance frameworks aligned with NEP 2020.'
+      }
+    ];
+
+    // --- State Management ---
+    let curriculumItems = [];
+    let proposalItems = [];
+    let currentFilter = 'all';
+    let currentProposalFilter = 'all';
+    let isAdminLoggedIn = false;
+    let adminReturnView = 'curriculum';
+    let pendingUploadFile = null;
+    let deptIntroText = 'The Curriculum Department of Bharatiya Knowledge System (BKS) at Dr. Babasaheb Ambedkar Open University (BAOU) designs NEP-2020 aligned credit courses, Self-Learning Materials (SLMs), audiovisual lectures, and archival study previews. Explore curated text modules, heritage images, YouTube video lectures, audio recitations, and syllabus/question-paper previews below.';
+
+    // --- Initialize App ---
+    document.addEventListener('DOMContentLoaded', async () => {
+      initSupabase();
+      loadStateFromStorage();
+      updateHeroCounts();
+      updateAdminUIState();
+      if (isSupabaseConnected) {
+        await syncAllFromSupabase();
+      }
+    });
+
+    function loadStateFromStorage() {
+      try {
+        const savedCurr = localStorage.getItem('baou_bks_curriculum_v1');
+        curriculumItems = savedCurr ? JSON.parse(savedCurr) : [...DEFAULT_CURRICULUM];
+
+        const savedProps = localStorage.getItem('baou_bks_proposals_v5');
+        proposalItems = savedProps ? JSON.parse(savedProps) : [...DEFAULT_PROPOSALS];
+
+        isAdminLoggedIn = sessionStorage.getItem('baou_bks_admin_auth') === 'true';
+      } catch (e) {
+        curriculumItems = [...DEFAULT_CURRICULUM];
+        proposalItems = [...DEFAULT_PROPOSALS];
+      }
+    }
+
+    async function syncAllFromSupabase() {
+      if (!isSupabaseConnected || !supabaseClient) return;
+      try {
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        if (sessionData && sessionData.session) {
+          isAdminLoggedIn = true;
+          sessionStorage.setItem('baou_bks_admin_auth', 'true');
+          updateAdminUIState();
+        }
+
+        const { data: currData, error: currErr } = await supabaseClient
+          .from('curriculum_items')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (!currErr && Array.isArray(currData) && currData.length > 0) {
+          curriculumItems = currData;
+          saveCurriculumToStorage();
+        }
+
+        const { data: propData, error: propErr } = await supabaseClient
+          .from('proposals')
+          .select('*')
+          .order('created_at', { ascending: true });
+
+        if (!propErr && Array.isArray(propData) && propData.length > 0) {
+          proposalItems = propData;
+          saveProposalsToStorage();
+        }
+
+        updateHeroCounts();
+      } catch (err) {
+        console.warn('Supabase sync fallback to local cache:', err);
+      }
+    }
+
+    function saveCurriculumToStorage() {
+      try {
+        localStorage.setItem('baou_bks_curriculum_v1', JSON.stringify(curriculumItems));
+      } catch (e) {
+        console.warn('Storage limit reached:', e);
+      }
+    }
+
+    function saveProposalsToStorage() {
+      try {
+        localStorage.setItem('baou_bks_proposals_v5', JSON.stringify(proposalItems));
+      } catch (e) {
+        console.warn('Storage limit reached:', e);
+      }
+      updateHeroCounts();
+    }
+
+    function updateHeroCounts() {
+      const heroCount = document.getElementById('hero-resource-count');
+      if (heroCount) heroCount.textContent = `${curriculumItems.length} Resources`;
+      const propCount = document.getElementById('hero-proposal-count');
+      if (propCount) propCount.textContent = `${proposalItems.length} Proposals`;
+    }
+
+    function renderCurriculumGrid() {
+      updateHeroCounts();
+      if (document.getElementById('modal-curriculum-list')) {
+        renderModalCurriculumItems(currentFilter);
+      }
+    }
+
+    function renderProposalsGrid() {
+      updateHeroCounts();
+    }
+
+    async function deleteResource(id) {
+      if (isSupabaseConnected && supabaseClient) {
+        const { error } = await supabaseClient.from('curriculum_items').delete().eq('id', id);
+        if (error) {
+          showToast('Delete error: ' + error.message, 'error');
+          return;
+        }
+      }
+      curriculumItems = curriculumItems.filter(r => r.id !== id);
+      saveCurriculumToStorage();
+      renderCurriculumGrid();
+      showToast('Resource removed from curriculum.', 'info');
+    }
+
+    // --- Navigation & Toast Helpers ---
+    function navigateToSection(sectionId) {
+      if (sectionId === 'intro-pillar') {
+        openPillarDetails('intro');
+      } else if (sectionId === 'curriculum-pillar') {
+        openCurriculumModal();
+      } else if (sectionId === 'proposals-pillar') {
+        openProposalsModal();
+      }
+    }
+
+    function scrollToAdminStudio() {
+      openAdminAddModal();
+      const modal = document.getElementById('viewer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-900 text-emerald-50 border-emerald-500/40',
+        error: 'bg-rose-900 text-rose-50 border-rose-500/40',
+        info: 'bg-maroon-900 text-saffron-50 border-saffron-400/40'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold flex items-center justify-between gap-3 transition-all ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const trimmed = String(url).trim();
+      if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const patterns = [
+        /(?:youtube\.com\/watch\?(?:.*&)?v=)([A-Za-z0-9_-]{11})/,
+        /(?:youtu\.be\/)([A-Za-z0-9_-]{11})/,
+        /(?:youtube\.com\/(?:embed|shorts|live|v)\/)([A-Za-z0-9_-]{11})/,
+        /(?:youtube-nocookie\.com\/embed\/)([A-Za-z0-9_-]{11})/
+      ];
+      for (const regex of patterns) {
+        const match = trimmed.match(regex);
+        if (match && match[1]) return match[1];
+      }
+      return null;
+    }
+
+    function buildYouTubePlayerHtml(ytId, title, compact = false) {
+      const watchUrl = `https://www.youtube.com/watch?v=${ytId}`;
+      const thumbUrl = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+      const heightClass = compact ? 'max-h-44' : 'max-h-72';
+
+      return `
+        <div class="rounded-2xl overflow-hidden border border-rose-200 bg-slate-950 shadow-lg">
+          <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="block relative group ${heightClass} overflow-hidden">
+            <img src="${thumbUrl}" alt="${escapeHtml(title)}" onerror="this.src='https://placehold.co/800x450/7f1d1d/fef3c7?text=YouTube+Lecture'" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col items-center justify-center p-4 text-center">
+              <span class="w-14 h-14 rounded-full bg-rose-600 group-hover:bg-rose-500 text-white flex items-center justify-center text-xl shadow-xl transition-transform group-hover:scale-110 mb-2">▶</span>
+              <span class="px-4 py-1.5 rounded-full bg-white text-maroon-950 font-extrabold text-xs shadow">Watch on YouTube ↗</span>
+            </div>
+          </a>
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-rose-50 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-rose-600 flex-shrink-0"></span>
+              <span class="text-slate-700 font-semibold truncate">YouTube Video ID: <code class="font-mono text-maroon-900">${ytId}</code></span>
+            </div>
+            <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold whitespace-nowrap shadow-sm flex items-center gap-1.5">
+              <span>▶ Watch on YouTube</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Pillar Details & Modals ---
+    function lockBodyScroll() {
+      document.body.style.overflow = 'hidden';
+    }
+
+    function unlockBodyScroll() {
+      const viewerOpen = !document.getElementById('viewer-modal').classList.contains('hidden');
+      const adminOpen = !document.getElementById('admin-modal').classList.contains('hidden');
+      const propOpen = !document.getElementById('proposal-modal').classList.contains('hidden');
+      if (!viewerOpen && !adminOpen && !propOpen) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function openPillarDetails(pillar) {
+      const unitEl = document.getElementById('viewer-unit');
+      const titleEl = document.getElementById('viewer-title');
+      const badgeEl = document.getElementById('viewer-badge');
+      const contentEl = document.getElementById('viewer-content');
+
+      if (pillar === 'intro') {
+        unitEl.textContent = 'Pillar 01 • Introductory Web Portal';
+        titleEl.textContent = 'Indian Knowledge Systems — BAOU Official Intro Portal';
+        badgeEl.textContent = 'External Gateway • BAOU';
+        contentEl.innerHTML = `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Our dedicated introductory website presents the foundational philosophy of the Bharatiya Knowledge System at Dr. Babasaheb Ambedkar Open University (BAOU).
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-2xl bg-saffron-50 border border-saffron-200">
+                <div class="text-xs font-bold text-maroon-900">Vision & Mission</div>
+                <p class="text-xs text-slate-600 mt-1">Bridging classical Indian wisdom with modern open education.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-saffron-50 border border-saffron-200">
+                <div class="text-xs font-bold text-maroon-900">14 Vidyasthanas</div>
+                <p class="text-xs text-slate-600 mt-1">Multidisciplinary traditional knowledge frameworks.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-saffron-50 border border-saffron-200">
+                <div class="text-xs font-bold text-maroon-900">BAOU Outreach</div>
+                <p class="text-xs text-slate-600 mt-1">Accessible learning across Gujarat and beyond.</p>
+              </div>
+            </div>
+            <div class="pt-2">
+              <a href="https://indian-knowledge-systems-baou.vercel.app/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-saffron-600 to-amber-500 text-white text-xs font-bold shadow">
+                <span>Launch BKS Intro Website</span> <span>↗</span>
+              </a>
+            </div>
+          </div>
+        `;
+      } else if (pillar === 'curriculum') {
+        openCurriculumModal();
+        return;
+      } else if (pillar === 'proposals') {
+        openProposalsModal();
+        return;
+      }
+
+      const modal = document.getElementById('viewer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lockBodyScroll();
+    }
+
+    function openCurriculumModal() {
+      currentFilter = 'all';
+      const unitEl = document.getElementById('viewer-unit');
+      const titleEl = document.getElementById('viewer-title');
+      const badgeEl = document.getElementById('viewer-badge');
+      const contentEl = document.getElementById('viewer-content');
+
+      unitEl.textContent = 'Pillar 02 • Academic & Multimedia Repository';
+      titleEl.textContent = 'BKS Curriculum Department';
+      badgeEl.textContent = `${curriculumItems.length} Curated Modules • BAOU`;
+
+      contentEl.innerHTML = `
+        <!-- Creative Department Information Banner & Admin Login Bar -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-maroon-950 via-maroon-900 to-maroon-800 text-white p-5 sm:p-6 shadow-xl border border-saffron-400/30 space-y-4">
+          <div class="pointer-events-none absolute -right-12 -top-12 w-52 h-52 opacity-10 animate-spin-slow">
+            <svg viewBox="0 0 200 200" fill="none" stroke="#fde68a" stroke-width="2">
+              <circle cx="100" cy="100" r="90"/>
+              <circle cx="100" cy="100" r="65" stroke-dasharray="6 4"/>
+              <circle cx="100" cy="100" r="40"/>
+              <polygon points="100,10 122,78 190,100 122,122 100,190 78,122 10,100 78,78"/>
+            </svg>
+          </div>
+
+          <div class="relative z-10 flex flex-wrap items-start justify-between gap-4">
+            <div class="flex-1 min-w-[240px] space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-saffron-500/20 border border-saffron-400/40 text-saffron-200 text-[11px] font-bold uppercase tracking-wider">
+                <span>ॐ</span>
+                <span>About Curriculum Department • BAOU</span>
+              </div>
+              <h4 class="font-display text-lg sm:text-xl font-extrabold text-white leading-snug">
+                Designing Multidisciplinary <span class="text-saffron-300">Bharatiya Knowledge</span> Pedagogy
+              </h4>
+              <p id="modal-dept-intro-text" class="text-xs sm:text-sm text-saffron-100/90 leading-relaxed">${escapeHtml(deptIntroText)}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              ${isAdminLoggedIn ? `
+                <button onclick="openAdminAddModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-saffron-500 to-amber-400 hover:from-saffron-400 hover:to-amber-300 text-maroon-950 text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition-all">
+                  <span>➕</span> Add Video / Text / Audio / Photo
+                </button>
+                <button onclick="handleAdminLogout(); openCurriculumModal();" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-rose-600/80 text-white border border-white/20 text-xs font-bold transition-all">
+                  Logout Admin
+                </button>
+              ` : `
+                <button onclick="openAdminModal('curriculum')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-saffron-500 to-amber-400 hover:from-saffron-400 hover:to-amber-300 text-maroon-950 text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition-all">
+                  <span>🔐</span> Admin Login
+                </button>
+              `}
+            </div>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <div class="px-3.5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-saffron-500/25 text-saffron-300 flex items-center justify-center text-base flex-shrink-0">📜</span>
+              <div>
+                <div class="text-xs font-bold text-white">NEP-2020 Credit Courses</div>
+                <div class="text-[11px] text-saffron-200/80">Structured SLMs & Syllabi</div>
+              </div>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-saffron-500/25 text-saffron-300 flex items-center justify-center text-base flex-shrink-0">🎬</span>
+              <div>
+                <div class="text-xs font-bold text-white">Audiovisual Studio</div>
+                <div class="text-[11px] text-saffron-200/80">YouTube Lectures & Swara Audio</div>
+              </div>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-saffron-500/25 text-saffron-300 flex items-center justify-center text-base flex-shrink-0">🏛️</span>
+              <div>
+                <div class="text-xs font-bold text-white">Archival Study Previews</div>
+                <div class="text-[11px] text-saffron-200/80">Visual Plates & Question Banks</div>
+              </div>
+            </div>
+          </div>
+
+          ${isAdminLoggedIn ? `
+            <div class="relative z-10 pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px] text-emerald-300 font-bold">
+              <span>● Admin Authenticated (bksconnect@baou.edu.in) — You can add or delete videos, photos, audios, texts, and previews below.</span>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Search & Category Filter Tabs -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
+          <div class="flex flex-wrap gap-1.5" id="modal-filter-bar">
+            <button onclick="filterModalCurriculum('all', this)" class="modal-f-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-maroon-800 text-white shadow-sm">All (${curriculumItems.length})</button>
+            <button onclick="filterModalCurriculum('text', this)" class="modal-f-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-saffron-50 hover:bg-saffron-100 text-slate-700">📄 Text</button>
+            <button onclick="filterModalCurriculum('image', this)" class="modal-f-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-saffron-50 hover:bg-saffron-100 text-slate-700">🖼️ Photos</button>
+            <button onclick="filterModalCurriculum('video', this)" class="modal-f-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-saffron-50 hover:bg-saffron-100 text-slate-700">🎬 YouTube Videos</button>
+            <button onclick="filterModalCurriculum('audio', this)" class="modal-f-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-saffron-50 hover:bg-saffron-100 text-slate-700">🎧 Audio</button>
+            <button onclick="filterModalCurriculum('preview', this)" class="modal-f-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-saffron-50 hover:bg-saffron-100 text-slate-700">📑 Previews</button>
+          </div>
+          <input type="text" id="modal-curriculum-search" oninput="renderModalCurriculumItems(currentFilter)" placeholder="Search resources..." class="px-3 py-1.5 rounded-xl border border-saffron-200 text-xs focus:outline-none focus:ring-2 focus:ring-maroon-700" />
+        </div>
+
+        <!-- Dynamic Cards Grid -->
+        <div id="modal-curriculum-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1"></div>
+      `;
+
+      renderModalCurriculumItems('all');
+      const modal = document.getElementById('viewer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lockBodyScroll();
+    }
+
+    function filterModalCurriculum(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll('.modal-f-btn').forEach(b => {
+        b.className = 'modal-f-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-saffron-50 hover:bg-saffron-100 text-slate-700';
+      });
+      if (btn) btn.className = 'modal-f-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-maroon-800 text-white shadow-sm';
+      renderModalCurriculumItems(type);
+    }
+
+    function renderModalCurriculumItems(type) {
+      const listEl = document.getElementById('modal-curriculum-list');
+      if (!listEl) return;
+      const searchEl = document.getElementById('modal-curriculum-search');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+      const items = curriculumItems.filter(i => {
+        const matchType = type === 'all' || i.type === type;
+        const matchQuery = !query || i.title.toLowerCase().includes(query) || i.desc.toLowerCase().includes(query) || i.unit.toLowerCase().includes(query);
+        return matchType && matchQuery;
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="col-span-full p-8 text-center rounded-2xl bg-saffron-50/60 border border-dashed border-saffron-300 text-xs font-semibold text-slate-600">No curriculum items match this filter.</div>`;
+        return;
+      }
+
+      const badges = {
+        text: { label: '📄 Text & Notes', cls: 'bg-amber-100 text-amber-900', action: 'Read Text Notes' },
+        image: { label: '🖼️ Photo / Visual', cls: 'bg-emerald-100 text-emerald-900', action: 'View Photo' },
+        video: { label: '🎬 YouTube Video', cls: 'bg-rose-100 text-rose-900', action: 'Watch Video' },
+        audio: { label: '🎧 Audio Lecture', cls: 'bg-indigo-100 text-indigo-900', action: '▶ Play Audio' },
+        preview: { label: '📑 Syllabus / Preview', cls: 'bg-purple-100 text-purple-900', action: 'Open Preview' }
+      };
+
+      listEl.innerHTML = items.map(item => {
+        const meta = badges[item.type] || badges.text;
+        const ytId = item.type === 'video' ? extractYouTubeId(item.url) : null;
+
+        let thumb = '';
+        if (item.type === 'image' && item.url) {
+          thumb = `<div onclick="openViewerModal('${item.id}')" class="cursor-pointer h-32 w-full rounded-xl overflow-hidden bg-maroon-950 mb-2.5"><img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" onerror="this.src='https://placehold.co/600x340/5c1212/fde68a?text=BKS+Photo'" class="w-full h-full object-cover hover:scale-105 transition-transform" /></div>`;
+        } else if (item.type === 'video') {
+          const ytThumb = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'https://placehold.co/600x340/7f1d1d/fef3c7?text=YouTube+Lecture';
+          thumb = `<div onclick="openViewerModal('${item.id}')" class="cursor-pointer h-32 w-full rounded-xl overflow-hidden bg-slate-900 relative mb-2.5"><img src="${ytThumb}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover opacity-90" /><div class="absolute inset-0 flex items-center justify-center bg-black/25"><span class="w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg">▶</span></div></div>`;
+        } else if (item.type === 'audio') {
+          thumb = `<div onclick="playCurriculumAudio('${item.id}')" class="cursor-pointer h-20 w-full rounded-xl bg-gradient-to-r from-maroon-900 to-saffron-700 text-white px-3.5 flex items-center justify-between mb-2.5"><div class="flex items-center gap-2.5"><span class="w-8 h-8 rounded-full bg-saffron-400 text-maroon-950 font-extrabold flex items-center justify-center text-xs">▶</span><span class="text-xs font-bold">Audio Stream Ready</span></div><span class="text-[10px] font-bold uppercase text-saffron-200">Listen</span></div>`;
+        } else if (item.type === 'preview') {
+          thumb = `<div onclick="openViewerModal('${item.id}')" class="cursor-pointer h-20 w-full rounded-xl bg-amber-50 border border-saffron-200 p-2.5 mb-2.5 overflow-hidden"><div class="text-[10px] font-bold text-maroon-800 mb-0.5">📑 Document / Paper Preview</div><p class="text-[11px] font-mono text-slate-600 line-clamp-2">${escapeHtml(item.body || item.desc)}</p></div>`;
+        }
+
+        return `
+          <div class="p-4 rounded-2xl bg-white border border-saffron-200 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              ${thumb}
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${meta.cls}">${meta.label}</span>
+                <span class="text-[10px] font-bold text-saffron-700 truncate">${escapeHtml(item.unit)}</span>
+              </div>
+              <h4 class="font-display text-sm font-bold text-maroon-950 mt-0.5">${escapeHtml(item.title)}</h4>
+              <p class="text-xs text-slate-600 mt-1 line-clamp-2">${escapeHtml(item.desc)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="${item.type === 'audio' ? `playCurriculumAudio('${item.id}')` : `openViewerModal('${item.id}')`}" class="flex-1 py-2 px-3 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white text-xs font-bold">
+                ${meta.action}
+              </button>
+              ${item.type === 'audio' ? `<button onclick="openViewerModal('${item.id}')" class="py-2 px-2.5 rounded-xl bg-saffron-100 text-maroon-900 text-xs font-bold">Notes</button>` : ''}
+              ${isAdminLoggedIn ? `<button onclick="deleteResource('${item.id}')" class="py-2 px-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold" title="Delete Resource">🗑️</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openViewerModal(resourceId) {
+      const item = curriculumItems.find(r => r.id === resourceId);
+      if (!item) return;
+
+      const unitEl = document.getElementById('viewer-unit');
+      const titleEl = document.getElementById('viewer-title');
+      const badgeEl = document.getElementById('viewer-badge');
+      const contentEl = document.getElementById('viewer-content');
+
+      unitEl.textContent = item.unit;
+      titleEl.textContent = item.title;
+      badgeEl.textContent = `BKS Curriculum Archive • ${item.type.toUpperCase()}`;
+
+      let mediaHtml = '';
+      if (item.type === 'video') {
+        const ytId = extractYouTubeId(item.url);
+        if (ytId) {
+          mediaHtml = buildYouTubePlayerHtml(ytId, item.title, false);
+        } else if (item.url) {
+          mediaHtml = `
+            <div class="space-y-2">
+              <video controls class="w-full rounded-2xl bg-black max-h-[360px]" src="${escapeHtml(item.url)}"></video>
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Open External Video Link ↗</a>
+            </div>
+          `;
+        }
+      } else if (item.type === 'image' && item.url) {
+        mediaHtml = `
+          <div class="rounded-2xl overflow-hidden border border-saffron-200 bg-maroon-950">
+            <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" onerror="this.src='https://placehold.co/800x450/5c1212/fde68a?text=BKS+Archive+Visual'" class="w-full max-h-[360px] object-contain mx-auto" />
+          </div>
+        `;
+      } else if (item.type === 'audio') {
+        mediaHtml = `
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-maroon-900 to-saffron-700 text-white flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-saffron-200">Interactive Audio Module</div>
+              <div class="text-sm font-bold">${escapeHtml(item.title)}</div>
+            </div>
+            <button onclick="playCurriculumAudio('${item.id}')" class="px-4 py-2 rounded-xl bg-saffron-400 text-maroon-950 text-xs font-extrabold shadow">▶ Play Now</button>
+          </div>
+        `;
+      }
+
+      contentEl.innerHTML = `
+        <div class="flex items-center justify-between pb-2 border-b border-saffron-200">
+          <button onclick="openCurriculumModal()" class="text-xs font-bold text-maroon-800 hover:underline">← Back to All Curriculum Modules</button>
+          <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(item.unit)}</span>
+        </div>
+        ${mediaHtml}
+        <div class="space-y-2">
+          <p class="text-xs sm:text-sm font-medium text-slate-600">${escapeHtml(item.desc)}</p>
+          ${item.body ? `<pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-800 bg-parchment p-4 rounded-2xl border border-saffron-200 leading-relaxed">${escapeHtml(item.body)}</pre>` : ''}
+        </div>
+      `;
+
+      const modal = document.getElementById('viewer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lockBodyScroll();
+    }
+
+    function closeViewerModal() {
+      const modal = document.getElementById('viewer-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      unlockBodyScroll();
+    }
+
+    // --- Proposals Modal & Dynamic CRUD ---
+    function openProposalsModal(filterCat = 'all') {
+      currentProposalFilter = filterCat;
+      const unitEl = document.getElementById('viewer-unit');
+      const titleEl = document.getElementById('viewer-title');
+      const badgeEl = document.getElementById('viewer-badge');
+      const contentEl = document.getElementById('viewer-content');
+
+      unitEl.textContent = 'Pillar 03 • Departmental Initiatives & Proposals';
+      titleEl.textContent = 'Department Proposals';
+      badgeEl.textContent = `${proposalItems.length} Initiatives • BAOU BKS`;
+
+      const categories = [
+        'all',
+        'Digital Archive',
+        'Research Grant',
+        'Conference / FDP',
+        'Academic Program',
+        'Teachers Toolkit',
+        'Students Toolkit',
+        'MOOCs',
+        'Policy & NEP 2020'
+      ];
+
+      contentEl.innerHTML = `
+        <!-- Creative Proposals Overview Banner -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-maroon-950 via-maroon-900 to-amber-900 text-white p-5 sm:p-6 shadow-xl border border-saffron-400/30 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1 flex-1 min-w-[230px]">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-saffron-500/20 border border-saffron-400/40 text-saffron-200 text-[11px] font-bold uppercase tracking-wider">
+                <span>🚀</span>
+                <span>BKS Initiatives • BAOU</span>
+              </div>
+              <h4 class="font-display text-lg font-extrabold text-white">Departmental Proposals, Toolkits & Programs</h4>
+              <p class="text-xs text-saffron-100/90 leading-relaxed">
+                Explore academic programs, digital manuscript archives, research grants, teachers & students toolkits, MOOCs, and NEP 2020 policy initiatives led by the BKS Department.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${isAdminLoggedIn ? `
+                <button onclick="openProposalIdeaModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-saffron-500 to-amber-400 hover:from-saffron-400 hover:to-amber-300 text-maroon-950 text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition-all">
+                  <span>➕</span> Add New Proposal
+                </button>
+                <button onclick="handleAdminLogout(); openProposalsModal(currentProposalFilter);" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-rose-600/80 text-white border border-white/20 text-xs font-bold transition-all">
+                  Logout Admin
+                </button>
+              ` : `
+                <button onclick="openAdminModal('proposals')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-saffron-500 to-amber-400 hover:from-saffron-400 hover:to-amber-300 text-maroon-950 text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition-all">
+                  <span>🔐</span> Admin Login
+                </button>
+              `}
+            </div>
+          </div>
+          ${isAdminLoggedIn ? `
+            <div class="pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px] text-emerald-300 font-bold">
+              <span>● Admin Authenticated (bksconnect@baou.edu.in) — You can add, edit, or delete proposals below.</span>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-1">
+          ${categories.map(cat => {
+            const isActive = currentProposalFilter === cat;
+            const label = cat === 'all' ? `All Proposals (${proposalItems.length})` : cat;
+            return `<button onclick="openProposalsModal('${cat}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${isActive ? 'bg-maroon-800 text-white shadow-sm' : 'bg-saffron-50 hover:bg-saffron-100 text-slate-700'}">${escapeHtml(label)}</button>`;
+          }).join('')}
+        </div>
+
+        <!-- Dynamic Proposals Grid -->
+        <div id="modal-proposals-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1"></div>
+      `;
+
+      renderFilteredProposals();
+
+      const modal = document.getElementById('viewer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lockBodyScroll();
+    }
+
+    function renderFilteredProposals() {
+      const listEl = document.getElementById('modal-proposals-list');
+      if (!listEl) return;
+
+      const filtered = proposalItems
+        .map((item, originalIndex) => ({ ...item, originalIndex }))
+        .filter(p => currentProposalFilter === 'all' || p.category === currentProposalFilter);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="col-span-full p-8 text-center rounded-2xl bg-saffron-50/60 border border-dashed border-saffron-300 text-xs font-semibold text-slate-600">No proposals found under "${escapeHtml(currentProposalFilter)}".</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((p) => `
+        <div class="p-4 rounded-2xl bg-white border border-saffron-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-saffron-100 text-maroon-900">${escapeHtml(p.phase)}</span>
+              <span class="text-xs font-extrabold text-maroon-800">#${String(p.originalIndex + 1).padStart(2, '0')}</span>
+            </div>
+            <div class="text-[11px] font-bold uppercase text-saffron-700">${escapeHtml(p.category)}</div>
+            <h4 class="font-display text-sm font-bold text-maroon-950 mt-0.5">${escapeHtml(p.title)}</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(p.desc)}</p>
+          </div>
+          <div class="pt-2.5 border-t border-saffron-100 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-maroon-800">${escapeHtml(p.status || 'BAOU BKS Initiative')}</span>
+            ${isAdminLoggedIn ? `
+              <div class="flex items-center gap-1.5">
+                <button onclick="openProposalIdeaModal('${p.id}')" class="px-2 py-1 rounded-lg bg-saffron-100 hover:bg-saffron-200 text-maroon-900 text-[11px] font-bold" title="Edit Proposal">✏️ Edit</button>
+                <button onclick="deleteProposal('${p.id}')" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold" title="Delete Proposal">🗑️</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProposalIdeaModal(editId = '') {
+      if (!isAdminLoggedIn) {
+        openAdminModal('proposals');
+        return;
+      }
+      const headingEl = document.getElementById('prop-modal-heading');
+      const submitBtn = document.getElementById('prop-submit-btn');
+      const editIdInput = document.getElementById('prop-edit-id');
+      const titleInput = document.getElementById('prop-title');
+      const catInput = document.getElementById('prop-category');
+      const phaseInput = document.getElementById('prop-phase');
+      const statusInput = document.getElementById('prop-status');
+      const descInput = document.getElementById('prop-desc');
+
+      if (editId) {
+        const existing = proposalItems.find(p => p.id === editId);
+        if (existing) {
+          headingEl.textContent = 'Edit Departmental Proposal';
+          submitBtn.textContent = 'Update Proposal';
+          editIdInput.value = existing.id;
+          titleInput.value = existing.title;
+          catInput.value = existing.category;
+          phaseInput.value = existing.phase;
+          statusInput.value = existing.status || 'BAOU BKS Initiative';
+          descInput.value = existing.desc;
+        }
+      } else {
+        headingEl.textContent = 'Add Departmental Proposal';
+        submitBtn.textContent = 'Publish Proposal';
+        editIdInput.value = '';
+        titleInput.value = '';
+        catInput.value = 'Digital Archive';
+        phaseInput.value = 'Phase I';
+        statusInput.value = 'BAOU BKS Initiative';
+        descInput.value = '';
+      }
+
+      const modal = document.getElementById('proposal-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lockBodyScroll();
+    }
+
+    function closeProposalIdeaModal() {
+      const modal = document.getElementById('proposal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      unlockBodyScroll();
+    }
+
+    async function handleSaveProposal(e) {
+      e.preventDefault();
+      if (!isAdminLoggedIn) {
+        openAdminModal('proposals');
+        return;
+      }
+      const editId = document.getElementById('prop-edit-id').value;
+      const payload = {
+        title: document.getElementById('prop-title').value.trim(),
+        category: document.getElementById('prop-category').value,
+        phase: document.getElementById('prop-phase').value,
+        status: document.getElementById('prop-status').value.trim() || 'BAOU BKS Initiative',
+        desc: document.getElementById('prop-desc').value.trim()
+      };
+
+      if (isSupabaseConnected && supabaseClient) {
+        if (editId && !editId.startsWith('prop-')) {
+          const { error } = await supabaseClient.from('proposals').update(payload).eq('id', editId);
+          if (error) {
+            showToast('Update error: ' + error.message, 'error');
+            return;
+          }
+        } else {
+          const { data, error } = await supabaseClient.from('proposals').insert([payload]).select();
+          if (error) {
+            showToast('Insert error: ' + error.message, 'error');
+            return;
+          }
+          if (data && data[0]) payload.id = data[0].id;
+        }
+      }
+
+      const updatedData = {
+        id: payload.id || editId || ('prop-' + Date.now()),
+        ...payload
+      };
+
+      if (editId) {
+        const idx = proposalItems.findIndex(p => p.id === editId);
+        if (idx !== -1) proposalItems[idx] = updatedData;
+        showToast('Proposal updated successfully!', 'success');
+      } else {
+        proposalItems.push(updatedData);
+        showToast('New proposal published!', 'success');
+      }
+
+      saveProposalsToStorage();
+      closeProposalIdeaModal();
+      openProposalsModal(currentProposalFilter);
+    }
+
+    async function deleteProposal(id) {
+      if (!isAdminLoggedIn) return;
+      if (isSupabaseConnected && supabaseClient && !String(id).startsWith('prop-')) {
+        const { error } = await supabaseClient.from('proposals').delete().eq('id', id);
+        if (error) {
+          showToast('Delete error: ' + error.message, 'error');
+          return;
+        }
+      }
+      proposalItems = proposalItems.filter(p => p.id !== id);
+      saveProposalsToStorage();
+      showToast('Proposal removed.', 'info');
+      openProposalsModal(currentProposalFilter);
+    }
+
+    // --- Admin Studio & Authentication ---
+    let activeAdminFormTab = 'video';
+
+    function openAdminAddModal(selectedTab = 'video') {
+      activeAdminFormTab = selectedTab;
+      pendingUploadFile = null;
+      const unitEl = document.getElementById('viewer-unit');
+      const titleEl = document.getElementById('viewer-title');
+      const badgeEl = document.getElementById('viewer-badge');
+      const contentEl = document.getElementById('viewer-content');
+
+      unitEl.textContent = 'BKS Admin Studio • Dedicated Content Publishers';
+      titleEl.textContent = 'Publish Videos, Photos, Audios, Texts & Previews';
+      badgeEl.textContent = 'Admin: bksconnect@baou.edu.in';
+
+      contentEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-saffron-200">
+          <button onclick="openCurriculumModal()" class="text-xs font-bold text-maroon-800 hover:underline flex items-center gap-1">
+            <span>← Back to Curriculum Hub</span>
+          </button>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">● Authorized Admin Studio</span>
+        </div>
+
+        <!-- 5 Dedicated Content Type Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
+          <button type="button" onclick="switchAdminFormTab('video')" id="admin-tab-video" class="admin-form-tab py-2.5 px-2 rounded-xl text-xs font-bold border transition-all flex flex-col items-center gap-1">
+            <span class="text-base">🎬</span>
+            <span>YouTube Video</span>
+          </button>
+          <button type="button" onclick="switchAdminFormTab('image')" id="admin-tab-image" class="admin-form-tab py-2.5 px-2 rounded-xl text-xs font-bold border transition-all flex flex-col items-center gap-1">
+            <span class="text-base">🖼️</span>
+            <span>Photo / Image</span>
+          </button>
+          <button type="button" onclick="switchAdminFormTab('audio')" id="admin-tab-audio" class="admin-form-tab py-2.5 px-2 rounded-xl text-xs font-bold border transition-all flex flex-col items-center gap-1">
+            <span class="text-base">🎧</span>
+            <span>Audio Lecture</span>
+          </button>
+          <button type="button" onclick="switchAdminFormTab('text')" id="admin-tab-text" class="admin-form-tab py-2.5 px-2 rounded-xl text-xs font-bold border transition-all flex flex-col items-center gap-1">
+            <span class="text-base">📄</span>
+            <span>Text & Notes</span>
+          </button>
+          <button type="button" onclick="switchAdminFormTab('preview')" id="admin-tab-preview" class="admin-form-tab py-2.5 px-2 rounded-xl text-xs font-bold border transition-all flex flex-col items-center gap-1 col-span-2 sm:col-span-1">
+            <span class="text-base">📑</span>
+            <span>Paper Preview</span>
+          </button>
+        </div>
+
+        <!-- Dedicated Form Container -->
+        <div id="admin-dedicated-form-container" class="pt-1"></div>
+      `;
+
+      const modal = document.getElementById('viewer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lockBodyScroll();
+      switchAdminFormTab(selectedTab);
+    }
+
+    function switchAdminFormTab(tabType) {
+      activeAdminFormTab = tabType;
+      pendingUploadFile = null;
+      document.querySelectorAll('.admin-form-tab').forEach(btn => {
+        btn.className = 'admin-form-tab py-2.5 px-2 rounded-xl text-xs font-semibold border border-saffron-200 bg-saffron-50/70 text-slate-700 hover:bg-saffron-100 transition-all flex flex-col items-center gap-1';
+      });
+      const activeBtn = document.getElementById(`admin-tab-${tabType}`);
+      if (activeBtn) {
+        activeBtn.className = 'admin-form-tab py-2.5 px-2 rounded-xl text-xs font-bold border-2 border-maroon-800 bg-maroon-800 text-white shadow-md transition-all flex flex-col items-center gap-1';
+      }
+
+      const container = document.getElementById('admin-dedicated-form-container');
+      if (!container) return;
+
+      if (tabType === 'video') {
+        container.innerHTML = `
+          <form onsubmit="submitDedicatedForm(event, 'video')" class="p-4 sm:p-5 rounded-2xl bg-rose-50/40 border border-rose-200 space-y-3.5 text-xs">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-sm font-bold text-maroon-900">🎬 Add YouTube Video Lecture</h4>
+              <span class="text-[11px] font-semibold text-rose-700">Supports youtube.com & youtu.be links</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Course / Unit Code *</label>
+                <input type="text" id="f-unit" required placeholder="e.g., BKS-111 • Video Lecture" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">YouTube Video URL *</label>
+                <input type="text" id="f-url" required oninput="previewYouTubeLive(this.value)" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+            <div id="yt-live-preview" class="hidden"></div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Video Lecture Title *</label>
+              <input type="text" id="f-title" required placeholder="e.g., Vedic Mathematics & Pingala Binary System" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Short Summary *</label>
+              <input type="text" id="f-desc" required placeholder="Brief overview of what students will learn in this video..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Key Takeaways / Lecture Notes (Optional)</label>
+              <textarea id="f-body" rows="3" placeholder="Add bullet points or lecture summary..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"></textarea>
+            </div>
+            <button type="submit" id="f-submit-btn" class="w-full py-3 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-sm shadow-md">
+              🎬 Publish YouTube Video to Curriculum
+            </button>
+          </form>
+        `;
+      } else if (tabType === 'image') {
+        container.innerHTML = `
+          <form onsubmit="submitDedicatedForm(event, 'image')" class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 border border-emerald-200 space-y-3.5 text-xs">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-sm font-bold text-maroon-900">🖼️ Add Photo / Archival Infographic</h4>
+              <span class="text-[11px] font-semibold text-emerald-700">Upload file or paste image URL</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Course / Unit Code *</label>
+                <input type="text" id="f-unit" required placeholder="e.g., BKS-112 • Visual Archive" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Photo Title *</label>
+                <input type="text" id="f-title" required placeholder="e.g., Rani ki Vav Stepwell Architectural Plan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Upload Photo From Device</label>
+                <input type="file" accept="image/*" onchange="handleDedicatedFileUpload(event, 'image')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-[11px]" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Or Image URL</label>
+                <input type="text" id="f-url" oninput="previewImageLive(this.value)" placeholder="https://example.com/heritage-photo.jpg" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+            <div id="img-live-preview" class="hidden rounded-xl overflow-hidden border border-emerald-200 bg-slate-900 max-h-44 flex items-center justify-center"></div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Short Description *</label>
+              <input type="text" id="f-desc" required placeholder="Brief caption for the image card..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Detailed Archival Plate Notes</label>
+              <textarea id="f-body" rows="3" placeholder="Historical context, dimensions, or explanatory caption..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"></textarea>
+            </div>
+            <button type="submit" id="f-submit-btn" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md">
+              🖼️ Publish Photo to Curriculum
+            </button>
+          </form>
+        `;
+      } else if (tabType === 'audio') {
+        container.innerHTML = `
+          <form onsubmit="submitDedicatedForm(event, 'audio')" class="p-4 sm:p-5 rounded-2xl bg-indigo-50/40 border border-indigo-200 space-y-3.5 text-xs">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-sm font-bold text-maroon-900">🎧 Add Audio Lecture / Sanskrit Recitation</h4>
+              <span class="text-[11px] font-semibold text-indigo-700">MP3 / WAV upload or audio URL</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Course / Unit Code *</label>
+                <input type="text" id="f-unit" required placeholder="e.g., BKS-113 • Audio Module" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Audio Lecture Title *</label>
+                <input type="text" id="f-title" required placeholder="e.g., Upanishadic Shanti Mantras & Pronunciation" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Upload Audio File (MP3/WAV/OGG)</label>
+                <input type="file" accept="audio/*" onchange="handleDedicatedFileUpload(event, 'audio')" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-[11px]" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Or Direct Audio URL</label>
+                <input type="text" id="f-url" placeholder="https://example.com/lecture.mp3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+            <div id="audio-file-status" class="hidden px-3 py-2 rounded-xl bg-indigo-100 text-indigo-900 font-bold text-[11px]"></div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Short Summary *</label>
+              <input type="text" id="f-desc" required placeholder="Brief description of this audio lecture or recitation..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Transcript / Sanskrit Verses / Study Notes</label>
+              <textarea id="f-body" rows="3" placeholder="Paste audio transcript, shlokas, or translation notes..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"></textarea>
+            </div>
+            <button type="submit" id="f-submit-btn" class="w-full py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm shadow-md">
+              🎧 Publish Audio Module to Curriculum
+            </button>
+          </form>
+        `;
+      } else if (tabType === 'text') {
+        container.innerHTML = `
+          <form onsubmit="submitDedicatedForm(event, 'text')" class="p-4 sm:p-5 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-3.5 text-xs">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-sm font-bold text-maroon-900">📄 Add Text & Self-Learning Study Notes</h4>
+              <span class="text-[11px] font-semibold text-amber-800">Structured SLM Chapter / Article</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Course / Unit Code *</label>
+                <input type="text" id="f-unit" required placeholder="e.g., BKS-114 • Unit 4 Notes" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Chapter / Note Title *</label>
+                <input type="text" id="f-title" required placeholder="e.g., Kautilya's Arthashastra & Economic Governance" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+            <input type="hidden" id="f-url" value="" />
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Short Overview *</label>
+              <input type="text" id="f-desc" required placeholder="Brief summary shown on the resource card..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Full Study Material Text *</label>
+              <textarea id="f-body" rows="6" required placeholder="Write or paste the complete study notes, definitions, and learning outcomes here..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white leading-relaxed"></textarea>
+            </div>
+            <button type="submit" id="f-submit-btn" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-md">
+              📄 Publish Text & Study Notes
+            </button>
+          </form>
+        `;
+      } else if (tabType === 'preview') {
+        container.innerHTML = `
+          <form onsubmit="submitDedicatedForm(event, 'preview')" class="p-4 sm:p-5 rounded-2xl bg-purple-50/40 border border-purple-200 space-y-3.5 text-xs">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-sm font-bold text-maroon-900">📑 Add Syllabus / Model Paper Preview</h4>
+              <span class="text-[11px] font-semibold text-purple-800">Exam Blueprint & SLM Preview</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Course / Exam Code *</label>
+                <input type="text" id="f-unit" required placeholder="e.g., BKS-115 • Model Paper" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 uppercase mb-1">Preview Document Title *</label>
+                <input type="text" id="f-title" required placeholder="e.g., BAOU BKS Semester-II Syllabus & Question Bank" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+            <input type="hidden" id="f-url" value="" />
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Short Description *</label>
+              <input type="text" id="f-desc" required placeholder="Summary of credits, blocks, or exam format..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Syllabus Outline / Sample Questions *</label>
+              <textarea id="f-body" rows="6" required placeholder="Paste syllabus blocks, credit structure, and sample examination questions..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-xs leading-relaxed"></textarea>
+            </div>
+            <button type="submit" id="f-submit-btn" class="w-full py-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-sm shadow-md">
+              📑 Publish Syllabus / Paper Preview
+            </button>
+          </form>
+        `;
+      }
+    }
+
+    function previewYouTubeLive(url) {
+      const box = document.getElementById('yt-live-preview');
+      if (!box) return;
+      const ytId = extractYouTubeId(url);
+      if (ytId) {
+        box.classList.remove('hidden');
+        box.innerHTML = buildYouTubePlayerHtml(ytId, 'Live Video Preview', true);
+      } else if (url && url.trim().length > 5) {
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold">⚠️ Please enter a valid <code>youtube.com/watch?v=...</code>, <code>youtu.be/...</code>, or <code>youtube.com/shorts/...</code> link.</div>`;
+      } else {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+      }
+    }
+
+    function previewImageLive(url) {
+      const box = document.getElementById('img-live-preview');
+      if (!box) return;
+      if (url && url.trim()) {
+        box.classList.remove('hidden');
+        box.innerHTML = `<img src="${escapeHtml(url.trim())}" alt="Preview" class="max-h-44 object-contain" />`;
+      } else {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+      }
+    }
+
+    function handleDedicatedFileUpload(event, type) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      pendingUploadFile = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const urlInput = document.getElementById('f-url');
+        if (urlInput && !isSupabaseConnected) urlInput.value = e.target.result;
+        if (type === 'image') {
+          previewImageLive(e.target.result);
+        } else if (type === 'audio') {
+          const st = document.getElementById('audio-file-status');
+          if (st) {
+            st.classList.remove('hidden');
+            st.textContent = `✅ Audio selected: ${file.name}`;
+          }
+        }
+        showToast(`Selected ${file.name}`, 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function uploadFileToSupabaseStorage(file, folder) {
+      if (!isSupabaseConnected || !supabaseClient || !file) return null;
+      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const filePath = `${folder}/${Date.now()}_${cleanName}`;
+      const { error } = await supabaseClient.storage
+        .from(SUPABASE_CONFIG.bucket)
+        .upload(filePath, file, { upsert: true });
+
+      if (error) {
+        throw new Error(error.message);
+      }
+      const { data: publicUrlData } = supabaseClient.storage
+        .from(SUPABASE_CONFIG.bucket)
+        .getPublicUrl(filePath);
+      return publicUrlData ? publicUrlData.publicUrl : null;
+    }
+
+    async function submitDedicatedForm(e, type) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('f-submit-btn');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Publishing...';
+      }
+
+      try {
+        const unitVal = document.getElementById('f-unit').value.trim();
+        const titleVal = document.getElementById('f-title').value.trim();
+        const descVal = document.getElementById('f-desc').value.trim();
+        const urlEl = document.getElementById('f-url');
+        const bodyEl = document.getElementById('f-body');
+
+        let urlVal = urlEl ? urlEl.value.trim() : '';
+        const bodyVal = bodyEl ? bodyEl.value.trim() : '';
+
+        if (isSupabaseConnected && pendingUploadFile) {
+          try {
+            const uploadedUrl = await uploadFileToSupabaseStorage(pendingUploadFile, type);
+            if (uploadedUrl) urlVal = uploadedUrl;
+          } catch (uploadErr) {
+            console.warn('Storage upload fallback:', uploadErr);
+          }
+        }
+
+        if (type === 'image' && !urlVal) {
+          urlVal = createHeritageSvgDataUri(titleVal, unitVal, '#7f1d1d');
+        }
+        if (type === 'audio' && !urlVal) {
+          urlVal = 'synth://vedic-resonance';
+        }
+
+        const newItem = {
+          type,
+          unit: unitVal,
+          title: titleVal,
+          desc: descVal,
+          url: urlVal,
+          body: bodyVal
+        };
+
+        if (isSupabaseConnected && supabaseClient) {
+          const { data, error } = await supabaseClient
+            .from('curriculum_items')
+            .insert([newItem])
+            .select();
+
+          if (error) {
+            showToast('Save error: ' + error.message, 'error');
+            return;
+          }
+          if (data && data[0]) newItem.id = data[0].id;
+        } else {
+          newItem.id = 'res-' + Date.now();
+        }
+
+        curriculumItems.unshift(newItem);
+        saveCurriculumToStorage();
+        updateHeroCounts();
+        pendingUploadFile = null;
+        showToast(`Published ${type.toUpperCase()} module: ${titleVal}`, 'success');
+        openCurriculumModal();
+      } catch (err) {
+        showToast('Error: ' + err.message, 'error');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    function openAdminModal(returnView = 'curriculum') {
+      adminReturnView = returnView;
+      closeViewerModal();
+      document.getElementById('admin-login-error').classList.add('hidden');
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lockBodyScroll();
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      unlockBodyScroll();
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('login-password');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function updateAdminUIState() {
+      const loginBtn = document.getElementById('admin-login-btn');
+      const loggedControls = document.getElementById('admin-logged-controls');
+      const statusBadge = document.getElementById('admin-status-badge');
+      if (isAdminLoggedIn) {
+        if (loginBtn) loginBtn.classList.add('hidden');
+        if (loggedControls) loggedControls.classList.remove('hidden');
+        if (statusBadge) statusBadge.classList.remove('hidden');
+      } else {
+        if (loginBtn) loginBtn.classList.remove('hidden');
+        if (loggedControls) loggedControls.classList.add('hidden');
+        if (statusBadge) statusBadge.classList.add('hidden');
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const submitBtn = document.getElementById('admin-login-submit');
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Authenticating...';
+      }
+
+      try {
+        if (isSupabaseConnected && supabaseClient) {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (!error && data && data.session) {
+            isAdminLoggedIn = true;
+            sessionStorage.setItem('baou_bks_admin_auth', 'true');
+            closeAdminModal();
+            updateAdminUIState();
+            renderCurriculumGrid();
+            renderProposalsGrid();
+            showToast('Welcome, BKS Admin! Studio unlocked.', 'success');
+            if (adminReturnView === 'proposals') {
+              openProposalsModal(currentProposalFilter);
+            } else {
+              openCurriculumModal();
+            }
+            return;
+          }
+        }
+
+        if (email === 'bksconnect@baou.edu.in' && password === '@xxash2002') {
+          isAdminLoggedIn = true;
+          sessionStorage.setItem('baou_bks_admin_auth', 'true');
+          closeAdminModal();
+          updateAdminUIState();
+          renderCurriculumGrid();
+          renderProposalsGrid();
+          showToast('Welcome, BKS Admin! Studio unlocked.', 'success');
+          if (adminReturnView === 'proposals') {
+            openProposalsModal(currentProposalFilter);
+          } else {
+            openCurriculumModal();
+          }
+        } else {
+          document.getElementById('admin-login-error').classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign In to Admin Portal';
+        }
+      }
+    }
+
+    async function handleAdminLogout() {
+      if (isSupabaseConnected && supabaseClient) {
+        try { await supabaseClient.auth.signOut(); } catch (e) {}
+      }
+      isAdminLoggedIn = false;
+      sessionStorage.removeItem('baou_bks_admin_auth');
+      updateAdminUIState();
+      renderCurriculumGrid();
+      showToast('Signed out of Admin Mode.', 'info');
+    }
+
+    // --- Interactive Audio Player & Harmonic Synthesizer ---
+    let audioElement = null;
+    let audioCtx = null;
+    let synthNodes = [];
+    let isAudioPlaying = false;
+    let synthTimer = null;
+    let synthElapsed = 0;
+    const synthDuration = 90;
+
+    function playCurriculumAudio(resourceId) {
+      const item = curriculumItems.find(r => r.id === resourceId);
+      if (!item) return;
+
+      stopGlobalAudio(false);
+
+      const bar = document.getElementById('global-audio-bar');
+      document.getElementById('audio-bar-sub').textContent = item.unit;
+      document.getElementById('audio-bar-title').textContent = item.title;
+      bar.classList.remove('hidden');
+
+      if (item.url && !item.url.startsWith('synth://')) {
+        audioElement = new Audio(item.url);
+        audioElement.play().then(() => {
+          isAudioPlaying = true;
+          document.getElementById('audio-bar-toggle').textContent = '⏸';
+        }).catch(() => {
+          startHarmonicSynth(item.url);
+        });
+        audioElement.ontimeupdate = () => {
+          if (!audioElement || !audioElement.duration) return;
+          const pct = (audioElement.currentTime / audioElement.duration) * 100;
+          document.getElementById('audio-progress').value = pct;
+          document.getElementById('audio-time-current').textContent = formatSeconds(audioElement.currentTime);
+          document.getElementById('audio-time-total').textContent = formatSeconds(audioElement.duration);
+        };
+        audioElement.onended = () => {
+          isAudioPlaying = false;
+          document.getElementById('audio-bar-toggle').textContent = '▶';
+        };
+      } else {
+        startHarmonicSynth(item.url || 'synth://vedic-resonance');
+      }
+    }
+
+    function startHarmonicSynth(mode) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        const freqs = mode.includes('nada') ? [130.81, 196.00, 261.63, 329.63] : [136.10, 204.15, 272.20];
+        freqs.forEach(f => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = f;
+          gain.gain.value = 0.04;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          synthNodes.push({ osc, gain });
+        });
+      } catch (e) {}
+
+      isAudioPlaying = true;
+      synthElapsed = 0;
+      document.getElementById('audio-bar-toggle').textContent = '⏸';
+      document.getElementById('audio-time-total').textContent = formatSeconds(synthDuration);
+      synthTimer = setInterval(() => {
+        if (!isAudioPlaying) return;
+        synthElapsed++;
+        if (synthElapsed >= synthDuration) {
+          stopGlobalAudio();
+          return;
+        }
+        document.getElementById('audio-progress').value = (synthElapsed / synthDuration) * 100;
+        document.getElementById('audio-time-current').textContent = formatSeconds(synthElapsed);
+      }, 1000);
+    }
+
+    function toggleCurrentAudio() {
+      if (audioElement) {
+        if (isAudioPlaying) {
+          audioElement.pause();
+          isAudioPlaying = false;
+          document.getElementById('audio-bar-toggle').textContent = '▶';
+        } else {
+          audioElement.play();
+          isAudioPlaying = true;
+          document.getElementById('audio-bar-toggle').textContent = '⏸';
+        }
+      } else if (audioCtx) {
+        if (isAudioPlaying) {
+          audioCtx.suspend();
+          isAudioPlaying = false;
+          document.getElementById('audio-bar-toggle').textContent = '▶';
+        } else {
+          audioCtx.resume();
+          isAudioPlaying = true;
+          document.getElementById('audio-bar-toggle').textContent = '⏸';
+        }
+      }
+    }
+
+    function seekAudio(pct) {
+      if (audioElement && audioElement.duration) {
+        audioElement.currentTime = (pct / 100) * audioElement.duration;
+      } else {
+        synthElapsed = Math.floor((pct / 100) * synthDuration);
+        document.getElementById('audio-time-current').textContent = formatSeconds(synthElapsed);
+      }
+    }
+
+    function stopGlobalAudio(hideBar = true) {
+      if (audioElement) {
+        audioElement.pause();
+        audioElement = null;
+      }
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+      synthNodes.forEach(n => {
+        try { n.osc.stop(); } catch (e) {}
+      });
+      synthNodes = [];
+      if (audioCtx) {
+        try { audioCtx.close(); } catch (e) {}
+        audioCtx = null;
+      }
+      isAudioPlaying = false;
+      if (hideBar) {
+        const bar = document.getElementById('global-audio-bar');
+        if (bar) bar.classList.add('hidden');
+      }
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+  </script>
+</body>
+</html>
